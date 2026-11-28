@@ -1,70 +1,16 @@
-# Separators = Chakra UI
+# Separators
 
-## Σκοπός
+Χρησιμοποιώ το `Separator` του Chakra UI απευθείας στις σελίδες όπου αλλάζει η ενότητα. Το `border.subtle` κρατά διακριτικό τον διαχωρισμό σε Light και Dark Mode. Το `my` ρυθμίζει το κατακόρυφο κενό όπου χρειάζεται και το `w="full"` καταλαμβάνει το διαθέσιμο πλάτος του γονικού στοιχείου.
 
-Χρησιμοποιώ το `Separator` του Chakra UI για να διαχωρίζω οπτικά διαφορετικές ενότητες του Portfolio.
-
-Στόχος είναι η καλύτερη οργάνωση του περιεχομένου και η δημιουργία μιας καθαρής, minimal αισθητικής.
-
-Οι separators χρησιμοποιούνται μόνο όπου υπάρχει ουσιαστική αλλαγή ενότητας.
-
-## Υλοποίηση
-
-Το `Separator` εισάγεται από το `@chakra-ui/react`.
-
-Παράδειγμα:
-
-<Separator borderColor="border.subtle" my={8} />
-
-### Props
-
-- `borderColor="border.subtle"`:
-  Χρησιμοποιεί το semantic token του Portfolio για διακριτικό περίγραμμα σε Light και Dark Mode.
-- `my={8}`:
-  Προσθέτει κατακόρυφο margin πάνω και κάτω από το διαχωριστικό.
-- `w="full"`:
-  Ορίζει πλάτος 100% του διαθέσιμου χώρου.
-
-Το πλάτος εξαρτάται επίσης από το γονικό component, όπως το `Container`.
-
-## Χρήση στο Portfolio
-
-| Αρχείο                           | Χρήση                                                    |
-| -------------------------------- | -------------------------------------------------------- |
-| `app/page.tsx`                   | Ανάμεσα στα Hero και About                               |
-| `app/about/page.tsx`             | Πριν από την ενότητα «Ο αυτισμός και η ΔΕΠΥ στη ζωή μου» |
-| `app/works/page.tsx`             | Ανάμεσα στην εισαγωγή και στα projects                   |
-| `app/essays/page.tsx`            | Ανάμεσα στην εισαγωγή και στις καρτέλες                  |
-| `app/paintings/page.tsx`         | Ανάμεσα στην εισαγωγή και στη συλλογή ζωγραφιών          |
-| `app/essays/learning/page.tsx`   | Ανάμεσα στην εισαγωγή και στο grid δοκιμίων              |
-| `app/essays/philosophy/page.tsx` | Ανάμεσα στην εισαγωγή και στο grid δοκιμίων              |
-
-## Design
-
-Χρησιμοποιώ κοινό semantic token, ώστε οι separators να διατηρούν ενιαία εμφάνιση σε ολόκληρο το Portfolio.
-
-Δεν προσθέτω separators ανάμεσα σε κάθε παράγραφο ή σε κάθε καρτέλα, επειδή αυτό θα δημιουργούσε περιττή οπτική πολυπλοκότητα.
-
-## Έλεγχος
-
-Η εμφάνιση των νέων separators ελέγχθηκε οπτικά στον browser.
-
-Οι έλεγχοι ολοκληρώθηκαν:
-
-- `npm run lint`: χωρίς σφάλματα.
-- `npx tsc --noEmit`: χωρίς σφάλματα.
-- `npm run build`: Σωστό production build.
-
-Κατά το build εμφανίστηκαν μη αποκλειστικά warnings του Webpack σχετικά με serialization μεγάλων strings.
+| Χρήση | Σελίδες |
+| --- | --- |
+| Ανάμεσα σε Hero και About | [Αρχική](../../app/page.tsx) |
+| Πριν από την ενότητα για τον αυτισμό και τη ΔΕΠΥ | [About](../../app/about/page.tsx) |
+| Μετά την εισαγωγή, πριν από το grid | [Works](../../app/works/page.tsx), [Essays](../../app/essays/page.tsx), [Learning](../../app/essays/learning/page.tsx), [Philosophy](../../app/essays/philosophy/page.tsx), [Music](../../app/music/page.tsx), [Paintings](../../app/paintings/page.tsx) |
+| Μετά τον τίτλο και τον προαιρετικό υπότιτλο | [Δοκίμιο](../../app/essays/%5Bcategory%5D/%5Bslug%5D/page.tsx) |
+| Πριν από τον BandLab player | [Drill Beats](../../app/music/old_music/page.tsx), [Lo-Fi και Liminal](../../app/music/current_music/page.tsx) |
 
 ## Πηγές
 
-Chakra UI — Separator:
-https://chakra-ui.com/docs/components/separator
-
-Ενότητα: Usage.
-
-Chakra UI — Spacing:
-https://chakra-ui.com/docs/styling/style-props/spacing
-
-Χρήση των `my` και `w` για την τοποθέτηση και τις διαστάσεις των separators.
+- [Chakra UI Separator, Usage](https://chakra-ui.com/docs/components/separator)
+- [Chakra UI Spacing](https://chakra-ui.com/docs/styling/style-props/spacing)
