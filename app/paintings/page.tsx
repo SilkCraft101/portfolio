@@ -123,6 +123,21 @@ async function getPaintings(): Promise<PaintingResult> {
     const page = readPaintingPage(await search.execute());
     paintings.push(...page.paintings);
 
+    // Ο έλεγχος του ορίου προηγείται της επιστροφής της τελευταίας παρτίδας.
+    // Ακριβώς 10.000 εικόνες χωρίς επόμενο cursor δεν θεωρούνται περικομμένο αποτέλεσμα.
+    // Διατηρώ την προστασία από επαναλαμβανόμενους cursors όταν συνεχίζεται η σελιδοποίηση.
+    if (
+      paintings.length > MAX_PAINTINGS ||
+      (paintings.length === MAX_PAINTINGS && page.cursor)
+    ) {
+      console.error("[paintings] Gallery result limit reached.");
+      return {
+        paintings: paintings.slice(0, MAX_PAINTINGS),
+        unavailable: false,
+        truncated: true,
+      };
+    }
+
     if (!page.cursor) {
       return { paintings, unavailable: false, truncated: false };
     }
@@ -131,15 +146,6 @@ async function getPaintings(): Promise<PaintingResult> {
       throw new Error("Cloudinary returned a repeated pagination cursor.");
     }
     cursors.add(page.cursor);
-
-    if (paintings.length >= MAX_PAINTINGS) {
-      console.error("[paintings] Gallery result limit reached.");
-      return {
-        paintings: paintings.slice(0, MAX_PAINTINGS),
-        unavailable: false,
-        truncated: true,
-      };
-    }
 
     cursor = page.cursor;
   } while (cursor);
@@ -176,13 +182,13 @@ export default async function PaintingsPage() {
               </Text>
             )}
 
-            <SimpleGrid
-              w="full"
-              columns={{ base: 1, md: 2, lg: 3 }}
-              gap="20px"
-            >
+            <SimpleGrid w="full" columns={{ base: 1, md: 2, lg: 3 }} gap="20px">
               {result.paintings.map((painting, index) => (
-                <Dialog.Root key={painting.asset_id} size="xl" placement="center">
+                <Dialog.Root
+                  key={painting.asset_id}
+                  size="xl"
+                  placement="center"
+                >
                   <Dialog.Trigger
                     aria-label={"Μεγέθυνση ζωγραφιάς " + (index + 1)}
                   >
@@ -190,7 +196,9 @@ export default async function PaintingsPage() {
                       src={painting.secure_url}
                       width={painting.width}
                       height={painting.height}
-                      alt={"Ζωγραφιά " + (index + 1) + " του Αλέξανδρου Κοτσολάκη"}
+                      alt={
+                        "Ζωγραφιά " + (index + 1) + " του Αλέξανδρου Κοτσολάκη"
+                      }
                       loading={index === 0 ? "eager" : "lazy"}
                       sizes="(min-width: 1024px) 240px, (min-width: 768px) 360px, 100vw"
                       style={{
@@ -205,13 +213,9 @@ export default async function PaintingsPage() {
                   <Portal>
                     <Dialog.Backdrop />
                     <Dialog.Positioner>
-                      <Dialog.Content
-                        aria-label={"Ζωγραφιά " + (index + 1)}
-                      >
+                      <Dialog.Content aria-label={"Ζωγραφιά " + (index + 1)}>
                         <Dialog.Header>
-                          <Dialog.Title>
-                            Ζωγραφιά {index + 1}
-                          </Dialog.Title>
+                          <Dialog.Title>Ζωγραφιά {index + 1}</Dialog.Title>
                           <Dialog.CloseTrigger
                             aria-label="Κλείσιμο μεγέθυνσης"
                             p={3}
