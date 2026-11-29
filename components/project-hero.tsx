@@ -4,10 +4,12 @@ import {
   Stack,
   HStack,
   Text,
-  SimpleGrid,
+  Grid,
+  Breadcrumb,
 } from "@chakra-ui/react";
 import type { Project } from "@/lib/projects";
 import Image from "next/image";
+import Link from "next/link";
 
 type ProjectHeroProps = {
   project: Project;
@@ -16,13 +18,35 @@ type ProjectHeroProps = {
 // Κοινή εισαγωγική ενότητα για όλα τα Projects.
 export function ProjectHero({ project }: ProjectHeroProps) {
   return (
-    <SimpleGrid
-      columns={{ base: 1, md: 2 }}
-      gap={8}
+    // Σε κινητές συσκευές χρησιμοποιώ μία στήλη.
+    // Από το breakpoint md, κατανέμω τον διαθέσιμο χώρο σε αναλογία 40% για το κείμενο και 60% για την εικόνα.
+    // Το minmax(0, ...) επιτρέπει στις στήλες να συρρικνώνονται χωρίς το περιεχόμενο τους να επιβάλλει μεγαλυτερο πλάτος.
+    <Grid
+      templateColumns={{
+        base: "minmax(0, 1fr)",
+        md: "minmax(0, 2fr) minmax(0, 3fr)",
+      }}
+      gap={{ base: 6, md: 8 }}
       alignItems="center"
       w="full"
     >
       <Stack gap={4} align="flex-start" w="full">
+        {/* Το Breadcrumb δείχνει τη θέση του έργου στην ιστοσελίδα και επιτρέπει την επιστροφή στον κατάλογο των έργων. Ο τίτλος της τρέχουσας σελίδας προέρχεται δυναμικά από το project!!! */}
+        <Breadcrumb.Root size="sm">
+          <Breadcrumb.List>
+            <Breadcrumb.Item>
+              <Breadcrumb.Link asChild>
+                <Link href="/works">Works</Link>
+              </Breadcrumb.Link>
+            </Breadcrumb.Item>
+
+            <Breadcrumb.Separator />
+
+            <Breadcrumb.Item>
+              <Breadcrumb.CurrentLink>{project.title}</Breadcrumb.CurrentLink>
+            </Breadcrumb.Item>
+          </Breadcrumb.List>
+        </Breadcrumb.Root>
         <Text
           fontSize="xs"
           fontWeight="semibold"
@@ -32,15 +56,24 @@ export function ProjectHero({ project }: ProjectHeroProps) {
           PROJECT CASE STUDY
         </Text>
 
+        {/* Το responsive μέγεθος ενισχύει την οπτική ιεραρχία του τίτλου χωρίς να επιβαρύνει τις μικρές οθόνες!! */}
         <Heading
           as="h1"
-          fontSize={{ base: "3xl", md: "4xl" }}
+          fontSize={{ base: "3xl", md: "5xl", lg: "6xl" }}
+          fontWeight="bold"
           letterSpacing="tight"
+          lineHeight="1.1"
         >
           {project.title}
         </Heading>
 
-        <Text color="fg.muted" lineHeight="tall">
+        {/* Περιορίζω το μήκος των γραμμών για καλύτερη αναγνωρισιμότητα ακόμη και όταν το Hero καταλαμβάνει μεγάλο πλάτος. */}
+        <Text
+          color="fg.muted"
+          fontSize={{ base: "md", lg: "lg" }}
+          lineHeight="tall"
+          maxW="50ch"
+        >
           {project.description}
         </Text>
 
@@ -85,6 +118,6 @@ export function ProjectHero({ project }: ProjectHeroProps) {
           borderRadius: "8px",
         }}
       />
-    </SimpleGrid>
+    </Grid>
   );
 }

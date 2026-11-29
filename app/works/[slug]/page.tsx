@@ -29,7 +29,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <Box id="main-content" as="main" lang="el" py={{ base: 12, md: 16 }}>
-      <Container maxW="5xl">
+      {/* Αξιοποιώ  όλο το διαθέσιμο πλάτος της σελίδας.
+        Το Reesponsive px διατηρεί οριζόντια περιθώρια ανάλογα με το μέγεθος της οθόνης. */}
+      <Container maxW="full" px={{ base: 4, md: 8, lg: 12 }}>
         <Stack gap={5} align="flex-start">
           <ProjectHero project={project} />
           <ProjectMetadata project={project} />
