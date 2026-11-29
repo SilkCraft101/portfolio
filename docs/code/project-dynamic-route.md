@@ -1,52 +1,37 @@
-# `app/works/[slug]/page.tsx`
+# Δυναμική διαδρομή έργου
 
-## Ρόλος του αρχείου
+Το `app/works/[slug]/page.tsx` χρησιμοποιεί μία κοινή σελίδα για όλα τα έργα.
 
-Το αρχείο ορίζει την κοινή δυναμική σελίδα παρουσίασης όλων των τεχνικών έργων.
+## Λειτουργία
 
-## Dynamic Routing
+- Ανάκτηση του `slug` μέσω των `params`.
+- Αναζήτηση του έργου στον πίνακα `projects`.
+- Κλήση του `notFound()` για άγνωστο slug.
 
-Το `[slug]` αποτελεί Τμήμα Δυναμικής Διαδρομής του Next.js App Router.
-Η παράμετρος `slug` ανακτάται ασύγχρονα
-μέσω του `await params`.
+## Δομή σελίδας
 
-## Ανάκτηση δεδομένων
+Το περιεχόμενο αποδίδεται μέσα σε `Container` με μέγιστο πλάτος `5xl`.
 
-Ο πίνακας `projects` εισάγεται από το
-`lib/projects.ts`.
+- `ProjectHero`: Εισαγωγική παρουσίαση του έργου.
+- `ProjectMetadata`: Βασικά μεταδεδομένα του έργου.
+- `ProjectSection`: Κοινή δομή αριθμημένων ενοτήτων.
+  - Project Overview: Παρουσίαση του έργου.
+  - Problem και Goals: Περιγραφή προβλήματος και δυναμική εμφάνιση των στόχων μέσω `map()`.
+  - Key Features: Δυναμική παρουσίαση των λειτουργιών σε responsive grid καρτών μέσω `SimpleGrid` και `map()`.
+  - Architecture και Tech Stack: Παρουσίαση των επιπέδων της αρχιτεκτονικής και των αντίστοιχων τεχνολογιών σε responsive grid.
+  - Engineering Challenges: Δυναμική παρουσίαση των τεχνικών προκλήσεων και των αντίστοιχων λύσεων.
+  - Results: Δυναμική παρουσίαση των αποτελεσμάτων του έργου σε responsive grid καρτών.
 
-Η μέθοδος `find()` αναζητά το project
-του οποίου το slug αντιστοιχεί στο URL.
+Τα components λαμβάνουν το ίδιο αντικείμενο `project` μέσω props.
 
-Αν δεν βρεθεί αντίστοιχο project,
-η `notFound()` επιστρέφει σελίδα 404.
+Νέα έργα προστίθενται στον πίνακα `projects` χωρίς τη δημιουργία ξεχωριστών route files.
 
-## Δομή και εμφάνιση
+Εκκρεμεί η ολοκλήρωση του Engineering Case Study Template.
 
-Η σελίδα χρησιμοποιεί τα Chakra UI components
-`Box`, `Container` και `Stack.`
+## Σχετικά αρχεία
 
-Το `Container` χρησιμοποιεί `maxW="5xl"`, ώστε να παρέχει περισσότερο χώρο για την παρουσίαση.
-
-Η εισαγωγική ενότητα αποδίδεται μέσω του επαναχρησιμοποιήσιμου component `ProjectHero`, στο οποίο μεταβιβάζεται το αντικείμενο `project`.
-
-Η λειτουργία του component τεκμηριώνεται στο [project-hero.md](project-hero.md).
-
-## Τεχνική απόφαση
-
-Η προηγούμενη στατική διαδρομή `app/works/portfolio/page.tsx` αντικαταστάθηκε από την κοινή δυναμική διαδρομή.
-
-Η προσθήκη νέων projects δεν απαιτεί πλέον
-τη δημιουργία ξεχωριστών σελίδων.
-
-## Τρέχουσα κατάσταση
-
-Η δυναμική υποδομή είναι λειτουργική. Εκκρεμεί η υλοποίηση του Engineering Case Study Template σύμφωνα με την ιδέα υλοποίησης μου.
-
-## Έλεγχοι — 27/11/2026
-
-- `/works/portfolio`: HTTP 200.
-- `/works/unknown`: HTTP 404.
-- TypeScript: Επιτυχής.
-- ESLint: Επιτυχής.
-- Production build: Επιτυχής.
+- [Δυναμική διαδρομή](../../app/works/%5Bslug%5D/page.tsx)
+- [Δεδομένα έργων](project-lib.md)
+- [Project Hero](project-hero.md)
+- [Project Metadata](project-metadata.md)
+- [Project Section](project-section.md)
