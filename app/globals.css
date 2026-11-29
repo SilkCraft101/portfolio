@@ -280,4 +280,5 @@ a {
   border: 1px solid currentColor;
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem;
+  cursor: pointer;
 }
