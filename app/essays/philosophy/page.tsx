@@ -13,7 +13,7 @@ import { getEssayCatalog } from "@/lib/essays";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Philosophy",
+  title: "Φιλοσοφία",
   description: "Φιλοσοφικά δοκίμια για τη γνώση, την ελευθερία και τη ζωή.",
 };
 
@@ -29,7 +29,7 @@ export default async function PhilosophyPage() {
             fontSize={{ base: "2xl", md: "3xl" }}
             letterSpacing="tight"
           >
-            <span lang="en">Philosophy</span>
+            <span>Φιλοσοφία</span>
           </Heading>
 
           <Text
@@ -60,7 +60,7 @@ export default async function PhilosophyPage() {
         </Box>
 
         <Text mt={5}>
-          <Link href="/essays">← Πίσω στα δοκίμια</Link>
+          <Link href="/essays">← Πίσω στη Γραφή</Link>
         </Text>
 
         {(catalog.blobUnavailable || catalog.failedEntries > 0) && (

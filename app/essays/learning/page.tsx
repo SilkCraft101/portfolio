@@ -13,7 +13,7 @@ import { getEssayCatalog } from "@/lib/essays";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Learning",
+  title: "Πώς Μαθαίνουμε",
   description: "Δοκίμια για τη μάθηση, τη μνήμη και τη γνωστική ψυχολογία.",
 };
 
@@ -33,7 +33,7 @@ export default async function LearningPage() {
             fontSize={{ base: "2xl", md: "3xl" }}
             letterSpacing="tight"
           >
-            <span lang="en">How We Learn</span>
+            <span>Πώς Μαθαίνουμε</span>
           </Heading>
 
           <Text
@@ -64,7 +64,7 @@ export default async function LearningPage() {
         </Box>
 
         <Text mt={5}>
-          <Link href="/essays">← Πίσω στα δοκίμια</Link>
+          <Link href="/essays">← Πίσω στη Γραφή</Link>
         </Text>
 
         {hasIssues && (

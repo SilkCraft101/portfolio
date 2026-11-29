@@ -10,8 +10,9 @@ import {
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Essays",
-  description: "Δοκίμια για τη μάθηση και τη φιλοσοφία.",
+  title: "Γραφή",
+  description:
+    "Ιδέες, στοχασμοί και πρακτικές προσεγγίσεις γύρω από τη μάθηση, τη φιλσοοφία, τη νευροδιαφορετικότητα και την συνειδητή ζωή.",
 };
 
 export default function EssaysPage() {
@@ -23,7 +24,7 @@ export default function EssaysPage() {
           fontSize={{ base: "2xl", md: "3xl" }}
           letterSpacing="tight"
         >
-          Essays
+          Γραφή
         </Heading>
         <Text
           color="fg.muted"
@@ -66,7 +67,7 @@ export default function EssaysPage() {
               _hover={{ transform: "translateY(-4px)" }}
             >
               <Heading as="h2">
-                <span lang="en">How We Learn</span>
+                <span>Πώς Μαθαίνουμε</span>
               </Heading>
               <Text color="fg.muted" fontSize="sm" mt={3} lineHeight="tall">
                 Ένας προσωπικός χώρος εξερεύνησης της Επιστήμης της Μάθησης
@@ -91,7 +92,7 @@ export default function EssaysPage() {
               _hover={{ transform: "translateY(-4px)" }}
             >
               <Heading as="h2">
-                <span lang="en">Philosophy</span>
+                <span>Φιλοσοφία</span>
               </Heading>
               <Text color="fg.muted" fontSize="sm" mt={3} lineHeight="tall">
                 Ένας προσωπικός χώρος φιλοσοφικής αναζήτησης, αμφισβήτησης και
@@ -99,6 +100,50 @@ export default function EssaysPage() {
                 ανθρώπινη ύπαρξη, τη γνώση, την ελευθερία και το νόημα της ζωής,
                 αντλώντας ερεθίσματα από φιλοσόφους όπως ο Friedrich Nietzsche
                 και ο Arthur Schopenhauer.
+              </Text>
+            </Box>
+          </Link>
+          {/* Οι νέες θεματικές ενότητες ακολουθούν την ίδια responsive διάταξη με τις υπάρχουσες καρτέλες. */}
+          <Link href="/essays/neurodiversity">
+            <Box
+              borderWidth="1px"
+              borderRadius="lg"
+              p={{ base: 5, md: 7 }}
+              py={{ base: 12, md: 16 }}
+              h="full"
+              bg="philosophyCard"
+              transition="transform 0.2s ease"
+              _hover={{ transform: "translateY(-4px)" }}
+            >
+              <Heading as="h2">Νευροδιαφορετικότητα</Heading>
+
+              <Text color="fg.muted" fontSize="sm" mt={3} lineHeight="tall">
+                Ένας προσωπικός χώρος εξερεύνησης της νευροδιαφορετικότητας, του
+                αυτισμού και της ΔΕΠΥ. Μέσα από τη μελέτη, την προσωπική
+                εμπειρία και την πρακτική εφαρμογή, εξετάζω διαφορετικούς
+                τρόπους σκέψης, μάθησης και καθημερινής ζωής.
+              </Text>
+            </Box>
+          </Link>
+
+          <Link href="/essays/intentional-living">
+            <Box
+              borderWidth="1px"
+              borderRadius="lg"
+              p={{ base: 5, md: 7 }}
+              py={{ base: 12, md: 16 }}
+              h="full"
+              bg="learningCard"
+              transition="transform 0.2s ease"
+              _hover={{ transform: "translateY(-4px)" }}
+            >
+              <Heading as="h2">Συνειδητή Ζωή</Heading>
+
+              <Text color="fg.muted" fontSize="sm" mt={3} lineHeight="tall">
+                Ένας προσωπικός χώρος εξερεύνησης της απλότητας, της πρακτικής
+                ιαπωνικής φιλοσοφίας και των συνειδητών επιλογών της
+                καθημερινότητας. Εδώ εξετάζω ιδέες και πρακτικές μέσα από τη
+                μελέτη, τον πειραματισμό και την προσωπική εμπειρία.
               </Text>
             </Box>
           </Link>

@@ -13,9 +13,23 @@ import remarkGfm from "remark-gfm";
 
 type EssayPageProps = PageProps<"/essays/[category]/[slug]">;
 
+// Ελέγχω κατά την εκτέλεση αν η κατηγορία URL ανήκει στις τέσσεριες επιτρεπόμενες κατηγορίες.
 function isEssayCategory(category: string): category is EssayCategory {
-  return category === "learning" || category === "philosophy";
+  return (
+    category === "learning" ||
+    category === "philosophy" ||
+    category === "neurodiversity" ||
+    category === "intentional-living"
+  );
 }
+
+// Αντιστοιχίζω κάθε αναγνωριστικό κατηγορίας στην ελληνική ονομασία που εμφανίζεται στον επισκέπτη.
+const categoryLabels: Record<EssayCategory, string> = {
+  learning: "Πώς Μαθαίνουμε",
+  philosophy: "Φιλοσοφία",
+  neurodiversity: "Νευροδιαφορετικότητα",
+  "intentional-living": "Συνειδητή Ζωή",
+};
 
 export async function generateMetadata({
   params,
@@ -34,9 +48,7 @@ export async function generateMetadata({
     title: essay.title,
     description:
       essay.subtitle ||
-      "Δοκίμιο στην κατηγορία " +
-        (category === "learning" ? "Learning" : "Philosophy") +
-        ".",
+      `Κείμενο στην κατηγορία  "${categoryLabels[category]}".`,
   };
 }
 
@@ -54,12 +66,10 @@ export default async function EssayPage({ params }: EssayPageProps) {
   return (
     <main id="main-content" lang="el">
       <Container maxW="3xl" py={8} className="essay-markdown">
+        {/* Ο σύνδεσμος επιστροφής χρησιμοποεί δυναμικά την κατηγορία και την αντιστοιχη ελληνική ονομασία. */}
         <Text mb={6}>
           <Link href={`/essays/${category}`}>
-            ← Πίσω{" "}
-            {category === "learning"
-              ? "στα δοκίμια για τη μάθηση"
-              : "στα φιλοσοφικά δοκίμια"}
+            ← Επιστροφή: {categoryLabels[category]}
           </Link>
         </Text>
         <h1>{essay.title}</h1>

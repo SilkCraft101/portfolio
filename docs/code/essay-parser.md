@@ -1,18 +1,24 @@
-# `lib/essay-parser.ts`
+# YAML Frontmatter parser
 
 ## Ρόλος
 
-Το server-only module αναλύει Markdown δοκιμίων με YAML Frontmatter. Το `parseEssay(markdown)` επιστρέφει `data` ως `Record<string, unknown>` και το υπόλοιπο Markdown ως `content`.
+Το `lib/essay-parser.ts` είναι `server-only` και αναλύει Markdown δοκιμίων με YAML Frontmatter. Το `parseEssay(markdown)` επιστρέφει `data` ως `Record<string, unknown>` και το υπόλοιπο Markdown ως `content`.
 
 ## Όρια εισόδου
 
 Το `MAX_ESSAY_BYTES` ορίζει όριο 1 MiB. Ο έλεγχος `Buffer.byteLength(..., "utf8")` μετρά τα bytes του κειμένου. Αφαιρούνται αρχικοί UTF-8 BOM χαρακτήρες πριν από τον έλεγχο delimiter.
 
-Το opening line πρέπει να είναι ακριβώς `---`. Δηλώσεις όπως `---javascript` απορρίπτονται πριν κληθεί το `gray-matter`, επειδή η έκδοση 4.0.3 επιτρέπει επιλογή engine από suffix. Απλό Markdown χωρίς opening delimiter, καθώς και ασυμφραστο opening delimiter χωρίς closing `---`, επιστρέφεται ως περιεχόμενο.
+Το opening line πρέπει να είναι ακριβώς `---`. Δηλώσεις όπως `---javascript` απορρίπτονται πριν κληθεί το `gray-matter`, επειδή η έκδοση 4.0.3 επιτρέπει επιλογή engine από suffix. Απλό Markdown χωρίς opening delimiter, καθώς και opening delimiter χωρίς closing `---`, επιστρέφεται ως περιεχόμενο.
 
-Η κλήση `matter(source, { language: "yaml" })` ορίζει YAML engine και options call που δεν χρησιμοποιεί το προεπιλεγμένο cache του `gray-matter`. Το αποτέλεσμα απορρίπτεται αν το YAML data δεν είναι απλό object.
+Η κλήση `matter(source, { language: "yaml" })` ορίζει ρητά YAML engine. Η χρήση options παρακάμπτει το προεπιλεγμένο cache του `gray-matter`. Το αποτέλεσμα απορρίπτεται αν το YAML data δεν είναι απλό object.
 
-## Έλεγχοι
+## Σχετικά αρχεία
+
+- [essay-parser.ts](../../lib/essay-parser.ts)
+- [Ανάκτηση δοκιμίων](essays-lib.md)
+- [Regression tests](../../tests/essay-parser.test.mts)
+
+## Κάλυψη tests
 
 `npm test` εκτελεί regression cases για έγκυρο YAML, JavaScript marker, sentinel μη εκτέλεσης, BOM, CRLF, malformed YAML, executable YAML tags και μη επαναχρησιμοποίηση cached parse results.
 

@@ -1,4 +1,6 @@
-export type EssayCategory = "learning" | "philosophy";
+// Το union type περιορίζει τις επιτρεπόμενες κατηγορίες στις τεσσερις θεματικές ενότητες της Γραφής.
+export type EssayCategory =
+  "learning" | "philosophy" | "neurodiversity" | "intentional-living";
 
 const VALID_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

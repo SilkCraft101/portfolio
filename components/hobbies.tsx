@@ -26,7 +26,7 @@ export function Hobbies() {
           fontWeight="medium"
           textDecoration="underline"
         >
-          <Link href="/essays">Δοκίμια</Link>
+          <Link href="/essays">Γραφή</Link>
         </Text>
 
         <Text
