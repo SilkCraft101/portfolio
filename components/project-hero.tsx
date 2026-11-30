@@ -10,6 +10,8 @@ import {
 import type { Project } from "@/lib/projects";
 import Image from "next/image";
 import Link from "next/link";
+import { LuArrowRight } from "react-icons/lu";
+import { FaGithub } from "react-icons/fa";
 
 type ProjectHeroProps = {
   project: Project;
@@ -79,27 +81,46 @@ export function ProjectHero({ project }: ProjectHeroProps) {
 
         {/* Σύνδεσμοι του project. */}
         <HStack gap={3} flexWrap="wrap">
-          {/* Σύνδεσμος προς τη λειτουργική έκδοση του project. */}
+          {/* Το Live Demo αποτελεί την κύρια ενέργεια του επισκέπτη. */}
           {project.links.demo && (
-            <Button asChild variant="solid" bg="accent" color="bg">
+            <Button
+              asChild
+              variant="solid"
+              size="lg"
+              bg="accent"
+              color="bg"
+              borderRadius="md"
+              _hover={{ opacity: 0.85 }}
+            >
               <a
                 href={project.links.demo}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Live Demo
+                <LuArrowRight />
               </a>
             </Button>
           )}
-
+          {/* Το GitHub αποτελεί τη δευτερεύουσα ενέργεια του επισκέπτη. */}
           {project.links.github && (
-            <Button asChild variant="solid" bg="accent" color="bg">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              borderColor="accent"
+              color="accent"
+              borderRadius="md"
+              _hover={{ bg: "accent/10" }}
+            >
               <a
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <FaGithub />
                 GitHub
+                <LuArrowRight />
               </a>
             </Button>
           )}
