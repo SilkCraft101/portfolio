@@ -127,16 +127,19 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         </HStack>
       </Stack>
 
-      {/* Εικόνα προεπισκόπησης του project. */}
+      {/* Η Hero Image είναι ανεξάρτητη από το thumbnail του έργου και διατηρεί αναλογία 16:9 στην αναλυτική παρουσίαση. */}
       <Image
-        src={project.thumbnail}
+        src={project.heroImage}
         alt={`Προεπισκόπηση: ${project.title}`}
-        width={1200}
-        height={1200}
+        width={1600}
+        height={900}
+        sizes="(max-width: 767px) 100vw, 60vw"
         style={{
           width: "100%",
           height: "auto",
-          borderRadius: "8px",
+          aspectRatio: "16 / 9",
+          objectFit: "cover",
+          borderRadius: "12px",
         }}
       />
     </Grid>

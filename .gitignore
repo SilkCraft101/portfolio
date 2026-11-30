@@ -51,3 +51,6 @@ next-env.d.ts
 
 # Τοπικά μουσικά αρχεία - Φιλοξενούνται στο BandLabs
 /beats/
+
+## Τοπικές εικόνες
+/public/images/

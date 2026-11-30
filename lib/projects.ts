@@ -1,5 +1,3 @@
-import portfolioPreview from "@/public/images/portfolio-preview.png";
-
 // Κοινή δομή δεδομένων για κάθε project.
 export type Project = {
   slug: string;
@@ -26,7 +24,9 @@ export type Project = {
     title: string;
     description: string;
   }[];
+  // Ξεχωριστές εικόνες για την κάρτα και την αναλυτική παρουσίαση του έργου.
   thumbnail: string;
+  heroImage: string;
   technologies: string[];
   status: string;
   period: string;
@@ -160,7 +160,10 @@ export const projects: Project[] = [
           "αυτματοποιημένη δημοσίευση της εφαρμογής μέσω GitHub και Vercel.",
       },
     ],
-    thumbnail: portfolioPreview.src,
+    thumbnail:
+      "https://res.cloudinary.com/vvu8rq88/image/upload/v1796016434/portfolio-preview.png",
+    heroImage:
+      "https://res.cloudinary.com/vvu8rq88/image/upload/v1796015544/portfolio-hero-v1.png",
     technologies: ["Next.js", "React", "TypeScript", "Chakra UI"],
     status: "Υπό ανάπτυξη",
     period: "30/10/2026 - Σήμερα",
