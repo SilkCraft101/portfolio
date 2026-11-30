@@ -6,22 +6,40 @@
 
 ## Δεδομένα
 
-| Πεδίο          | Περιεχόμενο         |
-| -------------- | ------------------- |
-| `period`       | Περίοδος ανάπτυξης  |
-| `status`       | Κατάσταση έργου     |
-| `technologies` | Τεχνολογίες         |
-| `role`         | Ρόλος στην ανάπτυξη |
+| Πεδίο       | Περιεχόμενο         |
+| ----------- | ------------------- |
+| `startDate` | Ημερομηνία έναρξης  |
+| `status`    | Κατάσταση έργου     |
+| `role`      | Ρόλος στην ανάπτυξη |
+| `type`      | Τύπος έργου         |
 
 Τα δεδομένα προέρχονται από το `lib/projects.ts` και μεταφέρονται στο component μέσω props.
 
-## Τεχνικές αποφάσεις
+## Διάταξη και εμφάνιση
 
-- Επαναχρησιμοποιήσιμο component για όλα τα projects.
 - Responsive διάταξη μέσω `SimpleGrid`.
-- Δύο στήλες στο base breakpoint και τέσσερις στο md.
-- Χρήση `join(", ")` για την παρουσίαση των τεχνολογιών.
-- Χρήση Semantic Tokens για Light και Dark Mode.
+- Δύο στήλες στο `base` και τέσσερις από το `md`.
+- Χρήση `HStack` για την οριζόντια διάταξη εικονιδίου και περιεχομένου.
+- Χρήση `Stack` για την κάθετη διάταξη ετικέτας και τιμής.
+- Κάθετα separators από το `md` μέσω του `borderInlineEndWidth`.
+- Χρήση των Semantic Tokens `accent`, `fg.muted` και `border.subtle` για Light και Dark Mode.
+
+## Εικονίδια
+
+Τα εικονίδια προέρχονται από το `react-icons/lu`:
+
+- `LuCalendarDays`: Έναρξη.
+- `LuActivity`: Κατάσταση.
+- `LuUserRound`: Ρόλος.
+- `LuFolderCode`: Τύπος.
+
+## Server και Client Components
+
+Το `ProjectMetadata` παραμένει Server Component.
+
+Τα εικονίδια μεταφέρονται στο `Icon` του Chakra UI ως React elements μέσω του `children`, αντί ως functions μέσω του `as` prop.
+
+Με αυτόν τον τρόπο αποφεύγεται το Runtime Error που προκαλείται κατά τη μεταφορά μη σειριοποιήσιμων functions από Server σε Client Components.
 
 ## Σχετικά αρχεία
 

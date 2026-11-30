@@ -29,8 +29,9 @@ export type Project = {
   heroImage: string;
   technologies: string[];
   status: string;
-  period: string;
+  startDate: string;
   role: string;
+  type: string;
   links: {
     github?: string;
     demo?: string;
@@ -166,8 +167,9 @@ export const projects: Project[] = [
       "https://res.cloudinary.com/vvu8rq88/image/upload/v1796015544/portfolio-hero-v1.png",
     technologies: ["Next.js", "React", "TypeScript", "Chakra UI"],
     status: "Υπό ανάπτυξη",
-    period: "30/10/2026 - Σήμερα",
+    startDate: "30/10/2026",
     role: "Σχεδιασμός και ανάπτυξη",
+    type: "Web Application",
     links: {
       github: "https://github.com/SilkCraft101/portfolio",
       demo: "https://silkcraft101.is-a.dev/",

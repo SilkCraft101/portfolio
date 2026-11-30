@@ -1,5 +1,11 @@
-import { Box, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import { Icon, HStack, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import type { Project } from "@/lib/projects";
+import {
+  LuCalendarDays,
+  LuActivity,
+  LuUserRound,
+  LuFolderCode,
+} from "react-icons/lu";
 
 type ProjectMetadataProps = {
   project: Project;
@@ -17,37 +23,83 @@ export function ProjectMetadata({ project }: ProjectMetadataProps) {
       borderBottomWidth="1px"
       borderColor="border.subtle"
     >
-      <Stack gap={1}>
-        <Text fontSize="sm" color="fg.muted">
-          Period
-        </Text>
+      {/* Περίοδος ανάπτυξης του έργου! */}
+      <HStack
+        gap={3}
+        align="start"
+        borderInlineEndWidth={{ base: "0", md: "1px" }}
+        borderColor="border.subtle"
+        pe={{ base: 0, md: 4 }}
+      >
+        <Icon boxSize="22px" color="accent">
+          <LuCalendarDays />
+        </Icon>
 
-        <Text fontWeight="medium">{project.period}</Text>
-      </Stack>
+        <Stack gap={1}>
+          <Text fontSize="sm" color="fg.muted">
+            Έναρξη
+          </Text>
 
-      <Stack gap={1}>
-        <Text fontSize="sm" color="fg.muted">
-          Status
-        </Text>
+          <Text fontWeight="medium">{project.startDate}</Text>
+        </Stack>
+      </HStack>
 
-        <Text fontWeight="medium">{project.status}</Text>
-      </Stack>
+      {/* Τρέχουσα κατάσταση του έργου. */}
+      <HStack
+        gap={3}
+        align="start"
+        borderInlineEndWidth={{ base: "0", md: "1px" }}
+        borderColor="border.subtle"
+        pe={{ base: 0, md: 4 }}
+      >
+        <Icon boxSize="22px" color="accent">
+          <LuActivity />
+        </Icon>
 
-      <Stack gap={1}>
-        <Text fontSize="sm" color="fg.muted">
-          Tech Stack
-        </Text>
+        <Stack gap={1}>
+          <Text fontSize="sm" color="fg.muted">
+            Κατάσταση
+          </Text>
 
-        <Box fontWeight="medium">{project.technologies.join(", ")}</Box>
-      </Stack>
+          <Text fontWeight="medium">{project.status}</Text>
+        </Stack>
+      </HStack>
 
-      <Stack gap={1}>
-        <Text fontSize="sm" color="fg.muted">
-          Role
-        </Text>
+      {/* Προσωπικός ρόλος στην ανάπτυξη του έργου! */}
+      <HStack
+        gap={3}
+        align="start"
+        borderInlineEndWidth={{ base: "0", md: "1px" }}
+        borderColor="border.subtle"
+        pe={{ base: 0, md: 4 }}
+      >
+        <Icon boxSize="22px" color="accent">
+          <LuUserRound />
+        </Icon>
 
-        <Text fontWeight="medium">{project.role}</Text>
-      </Stack>
+        <Stack gap={1}>
+          <Text fontSize="sm" color="fg.muted">
+            Ρόλος
+          </Text>
+
+          <Text fontWeight="medium">{project.role}</Text>
+        </Stack>
+      </HStack>
+
+      {/* Κατηγορία του έργου. */}
+      <HStack gap={3} align="start">
+        <Icon boxSize="22px" color="accent">
+          <LuFolderCode />
+        </Icon>
+
+        <Stack gap={1}>
+          <Text fontSize="sm" color="fg.muted">
+            Τύπος
+          </Text>
+
+          <Text fontWeight="medium">{project.type}</Text>
+        </Stack>
+      </HStack>
     </SimpleGrid>
   );
 }
