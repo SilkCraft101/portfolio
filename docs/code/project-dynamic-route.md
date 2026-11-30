@@ -14,6 +14,7 @@
 
 - `ProjectHero`: Εισαγωγική παρουσίαση του έργου.
 - `ProjectMetadata`: Βασικά μεταδεδομένα του έργου.
+- `ProjectTechnologies`: Δυναμική παρουσίαση των τεχνολογιών κάθε έργου ως tags, με αυτόματη αναδίπλωση μέσω του `Wrap`.
 - `ProjectSection`: Κοινή δομή αριθμημένων ενοτήτων.
   - Project Overview: Παρουσίαση του έργου.
   - Problem και Goals: Περιγραφή προβλήματος και δυναμική εμφάνιση των στόχων μέσω `map()`.
@@ -34,4 +35,5 @@
 - [Δεδομένα έργων](project-lib.md)
 - [Project Hero](project-hero.md)
 - [Project Metadata](project-metadata.md)
+- [Project Technologies](project-technologies.md)
 - [Project Section](project-section.md)
