@@ -4,7 +4,6 @@ import {
   Stack,
   Text,
   Heading,
-  List,
   SimpleGrid,
 } from "@chakra-ui/react";
 import { notFound } from "next/navigation";
@@ -14,6 +13,7 @@ import { ProjectMetadata } from "@/components/project-metadata";
 import { ProjectSection } from "@/components/project-section";
 import { ProjectTechnologies } from "@/components/project-technologies";
 import { ProjectOverview } from "@/components/project-overview";
+import { ProjectProblemGoals } from "@/components/project-problem-goals";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -48,30 +48,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* Παρουσιάζω την επισκόπηση και την προαιρετική εικόνα του έργου! */}
             <ProjectOverview project={project} />
           </ProjectSection>
-          <ProjectSection number="02" title="Problem & Goals">
-            <Stack gap={5}>
-              <Stack gap={2}>
-                <Heading as="h3" fontSize="lg">
-                  Problem
-                </Heading>
-
-                <Text color="fg.muted" lineHeight="tall">
-                  {project.problem}
-                </Text>
-              </Stack>
-
-              <Stack gap={2}>
-                <Heading as="h3" fontSize="lg">
-                  Goals
-                </Heading>
-
-                <List.Root ps={5} gap={2} color="fg.muted">
-                  {project.goals.map((goal) => (
-                    <List.Item key={goal}>{goal}</List.Item>
-                  ))}
-                </List.Root>
-              </Stack>
-            </Stack>
+          <ProjectSection
+            number="02"
+            title="Πρόβλημα και στόχοι"
+            subtitle="Problem & Goals"
+          >
+            {/* Αναθέτω την παρουσίαση του προβλήματος και των στόχων σε ανεξάρτητο component, ώστε η δυναμική διαδρομή να παραμένει υπεύθυνη για τη σύνθεση των ενοτήτων και όχι για τις λεπτομέρειες της εμφάνισης τους. */}
+            <ProjectProblemGoals project={project} />
           </ProjectSection>
           <ProjectSection number="03" title="Key Features">
             <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={4}>
