@@ -16,7 +16,7 @@
 - `ProjectMetadata`: Βασικά μεταδεδομένα του έργου.
 - `ProjectTechnologies`: Δυναμική παρουσίαση των τεχνολογιών κάθε έργου ως tags, με αυτόματη αναδίπλωση μέσω του `Wrap`.
 - `ProjectSection`: Κοινή δομή αριθμημένων ενοτήτων.
-  - Project Overview: Παρουσίαση του έργου.
+  - Επισκόπηση έργου: Χρήση του `ProjectOverview` για την παρουσίαση του κειμένου και της προαιρετικής εικόνας σε responsive διάταξη.
   - Problem και Goals: Περιγραφή προβλήματος και δυναμική εμφάνιση των στόχων μέσω `map()`.
   - Key Features: Δυναμική παρουσίαση των λειτουργιών σε responsive grid καρτών μέσω `SimpleGrid` και `map()`.
   - Architecture και Tech Stack: Παρουσίαση των επιπέδων της αρχιτεκτονικής και των αντίστοιχων τεχνολογιών σε responsive grid.
@@ -37,3 +37,4 @@
 - [Project Metadata](project-metadata.md)
 - [Project Technologies](project-technologies.md)
 - [Project Section](project-section.md)
+- [Project Overview](project-overview.md)

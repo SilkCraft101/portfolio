@@ -13,6 +13,7 @@ import { ProjectHero } from "@/components/project-hero";
 import { ProjectMetadata } from "@/components/project-metadata";
 import { ProjectSection } from "@/components/project-section";
 import { ProjectTechnologies } from "@/components/project-technologies";
+import { ProjectOverview } from "@/components/project-overview";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -39,10 +40,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           {/* Ξεχωριστή παρουσίαση των τεχνολογιών του project. */}
           <ProjectTechnologies project={project} />
-          <ProjectSection number="01" title="Project Overview">
-            <Text color="fg.muted" lineHeight="tall">
-              {project.overview}
-            </Text>
+          <ProjectSection
+            number="01"
+            title="Επισκόπηση έργου"
+            subtitle="Project Overview"
+          >
+            {/* Παρουσιάζω την επισκόπηση και την προαιρετική εικόνα του έργου! */}
+            <ProjectOverview project={project} />
           </ProjectSection>
           <ProjectSection number="02" title="Problem & Goals">
             <Stack gap={5}>

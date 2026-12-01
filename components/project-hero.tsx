@@ -129,6 +129,8 @@ export function ProjectHero({ project }: ProjectHeroProps) {
 
       {/* Η Hero Image είναι ανεξάρτητη από το thumbnail του έργου και διατηρεί αναλογία 16:9 στην αναλυτική παρουσίαση. */}
       <Image
+        // Η Heroo Image φφορτώνεται άμεσα, καθώς βρίκσεται στο αρχικό ορατό τμήμα της σελίδας.
+        loading="eager"
         src={project.heroImage}
         alt={`Προεπισκόπηση: ${project.title}`}
         width={1600}

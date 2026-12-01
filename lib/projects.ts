@@ -27,6 +27,8 @@ export type Project = {
   // Ξεχωριστές εικόνες για την κάρτα και την αναλυτική παρουσίαση του έργου.
   thumbnail: string;
   heroImage: string;
+  // Προαιρετική εικόνα για την ενότητα επισκόπισης του έργου.
+  overviewImage?: string;
   technologies: string[];
   status: string;
   startDate: string;
@@ -165,6 +167,8 @@ export const projects: Project[] = [
       "https://res.cloudinary.com/vvu8rq88/image/upload/v1796016434/portfolio-preview.png",
     heroImage:
       "https://res.cloudinary.com/vvu8rq88/image/upload/v1796015544/portfolio-hero-v1.png",
+    overviewImage:
+      "https://res.cloudinary.com/vvu8rq88/image/upload/v1796024188/portfolio-overview.png",
     technologies: ["Next.js", "React", "TypeScript", "Chakra UI"],
     status: "Υπό ανάπτυξη",
     startDate: "30/10/2026",

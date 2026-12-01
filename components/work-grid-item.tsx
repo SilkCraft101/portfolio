@@ -78,6 +78,7 @@ export function WorkGridItem({
         {/* Η εικόνα μεγεθύνεται χωρίς να ξεφεύγει από το πλαίσιο. */}
         <Box overflow="hidden" borderRadius="md">
           <Image
+            loading="eager"
             src={thumbnail}
             alt={title}
             width={400}
