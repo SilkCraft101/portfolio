@@ -1,3 +1,6 @@
+// Εισάγω μόνο τον τύπο των επιτρεπόμενων κλειδιών, καθώς το μοντέλο δεδομένων δεν χρειάζεται τα ίδια τα εικονίδια.
+import type { ProjectIconKey } from "./project-icons";
+
 // Κοινή δομή δεδομένων για κάθε project.
 export type Project = {
   slug: string;
@@ -9,6 +12,9 @@ export type Project = {
   features: {
     title: string;
     description: string;
+
+    // Περιορίζω το αναγνωριστικό του εικονιδίου στα διαθέσιμα κλειδιά του αντικειμένου ProjectIcons.
+    icon: ProjectIconKey;
   }[];
   architecture: {
     layer: string;
@@ -62,29 +68,35 @@ export const projects: Project[] = [
         title: "Dynamic Project Pages",
         description:
           "Παρουσίαση τεχνικών έργων μέσω μιας κοινής δυναμικής διαδρομής.",
+        icon: "projects",
       },
       {
         title: "Markdown Publishing",
         description: "Δημοσίευση δοκιμίων μέσω Markdown και Vercel Blob.",
+        icon: "markdown",
       },
       {
         title: "Mathematical Rendering",
         description: "Υποστήριξη μαθηματικών εκφράσεων μέσω KaTeX.",
+        icon: "mathematics",
       },
       {
         title: "Dynamic Art Gallery",
         description:
           "Ανάκτηση και παρουσίαση έργων ζωγραφικής μέσω Cloudinary.",
+        icon: "gallery",
       },
       {
         title: "Music Integration",
         description:
           "Ενσωμάτωση μουσικών δημιουργιών μέσω BandLab (αυτό θα αλλάξει).",
+        icon: "music",
       },
       {
         title: "Responsive Design & Color Mode",
         description:
           "Προσαρμοζόμενη διάταξη με υποστήριξη Light και Dark Mode.",
+        icon: "responsive",
       },
     ],
     architecture: [

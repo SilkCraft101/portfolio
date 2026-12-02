@@ -18,7 +18,7 @@
 - `ProjectSection`: Κοινή δομή αριθμημένων ενοτήτων.
 - Επισκόπηση έργου: Χρήση του `ProjectOverview` για την παρουσίαση του κειμένου και της προαιρετικής εικόνας σε responsive διάταξη.
 - Πρόβλημα και στόχοι: Χρήση του `ProjectProblemGoals` για την παρουσίαση του προβλήματος και τη δυναμική εμφάνιση των στόχων σε δύο διακριτές responsive κάρτες.
-  - Key Features: Δυναμική παρουσίαση των λειτουργιών σε responsive grid καρτών μέσω `SimpleGrid` και `map()`.
+- Λύση και βασικές λειτουργίες: Χρήση του `ProjectFeatures` για τη δυναμική παρουσίαση των λειτουργιών του έργου σε responsive κάρτες, με επιλογή εικονιδίων μέσω του Dynamic Icon Mapping.
   - Architecture και Tech Stack: Παρουσίαση των επιπέδων της αρχιτεκτονικής και των αντίστοιχων τεχνολογιών σε responsive grid.
   - Engineering Challenges: Δυναμική παρουσίαση των τεχνικών προκλήσεων και των αντίστοιχων λύσεων.
   - Results: Δυναμική παρουσίαση των αποτελεσμάτων του έργου σε responsive grid καρτών.
@@ -39,3 +39,5 @@
 - [Project Section](project-section.md)
 - [Project Overview](project-overview.md)
 - [Project Problem & Goals](project-problem-goals.md)
+- [Project Features](project-features.md)
+- [Project Icons](project-icons.md)

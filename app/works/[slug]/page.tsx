@@ -14,6 +14,7 @@ import { ProjectSection } from "@/components/project-section";
 import { ProjectTechnologies } from "@/components/project-technologies";
 import { ProjectOverview } from "@/components/project-overview";
 import { ProjectProblemGoals } from "@/components/project-problem-goals";
+import { ProjectFeatures } from "@/components/project-features";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -56,27 +57,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* Αναθέτω την παρουσίαση του προβλήματος και των στόχων σε ανεξάρτητο component, ώστε η δυναμική διαδρομή να παραμένει υπεύθυνη για τη σύνθεση των ενοτήτων και όχι για τις λεπτομέρειες της εμφάνισης τους. */}
             <ProjectProblemGoals project={project} />
           </ProjectSection>
-          <ProjectSection number="03" title="Key Features">
-            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={4}>
-              {project.features.map((feature) => (
-                <Stack
-                  key={feature.title}
-                  gap={3}
-                  p={5}
-                  borderWidth="1px"
-                  borderColor="border.subtle"
-                  borderRadius="lg"
-                >
-                  <Heading as="h3" fontSize="md">
-                    {feature.title}
-                  </Heading>
-
-                  <Text color="fg.muted" fontSize="sm" lineHeight="tall">
-                    {feature.description}
-                  </Text>
-                </Stack>
-              ))}
-            </SimpleGrid>
+          <ProjectSection
+            number="03"
+            title="Λύση και βασικές λειτουργίες"
+            subtitle="Solution & Key Features"
+          >
+            {/* Αναθέτω την παρουσίαση των λειτουργιών σε ανεξάρτητο component που χρησιμοποειί το Dynamic Icon Mapping. */}
+            <ProjectFeatures project={project} />
           </ProjectSection>
           <ProjectSection number="04" title="Architecture & Tech Stack">
             <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
