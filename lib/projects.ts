@@ -1,5 +1,6 @@
 // Εισάγω μόνο τον τύπο των επιτρεπόμενων κλειδιών, καθώς το μοντέλο δεδομένων δεν χρειάζεται τα ίδια τα εικονίδια.
 import type { ProjectIconKey } from "./project-icons";
+import { portfolioArchitectureDiagram } from "./project-diagrams";
 
 // Κοινή δομή δεδομένων για κάθε project.
 export type Project = {
@@ -21,6 +22,8 @@ export type Project = {
     technologies: string[];
     description: string;
   }[];
+  // Επιτρέπω σε κάθε έργο να διαθέτει προαιρετικό αρχιτεκτονικό διάγραμμα σε σύνταξη Mermaid.
+  architectureDiagram?: string;
   challenges: {
     title: string;
     problem: string;
@@ -99,30 +102,63 @@ export const projects: Project[] = [
         icon: "responsive",
       },
     ],
+
+    // Ομαδοποιώ τις τεχνολογίες με βάση την ευθύνη τους, ώστε να παρουσιάζω την αρχιτεκτονική με κατανοητό τρόπο.
     architecture: [
       {
-        layer: "Frontend",
-        technologies: ["React", "Chakra UI"],
+        layer: "Presentation",
+        technologies: ["React", "Chakra UI", "Emotion"],
         description:
-          "Επαναχρησιμοποιήσιμα components και responsive περιβάλλον χρήστη.",
+          "Σύνθεση επαναχρησιμοποιήσιμων components και δημιουργία responsive περιβάλλοντος χρήστη.",
       },
       {
         layer: "Application",
-        technologies: ["Next.js", "TypeScript"],
-        description: "Διαχείριση διαδρομών, rendering και έλεγχος τύπων.",
-      },
-      {
-        layer: "Content & Storage",
-        technologies: ["Markdown", "Vercel Blob", "Cloudinary"],
-        description: "Αποθήκευση, ανάκτηση και παρουσίαση περιεχομένου.",
-      },
-      {
-        layer: "Deployment",
-        technologies: ["GitHub", "Vercel"],
+        technologies: ["Next.js", "Node.js"],
         description:
-          "Διαχείριση εκδόσεων και αυτματοποιημένη δημοσίευση της εφαρμογής.",
+          "Διαχείριση διαδρομών, ανάκτηση δεδομένων στον server και rendering των σελίδων.",
+      },
+      {
+        layer: "Data & Content",
+        technologies: ["TypeScript Data Models", "Markdown", "YAML"],
+        description:
+          "Οργάνωση των δεδομένων των έργων, του περιεχομένου και των μεταδεδομένων των δοκιμίων.",
+      },
+      {
+        layer: "Content Processing",
+        technologies: [
+          "Gray Matter",
+          "React Markdown",
+          "Remark",
+          "Rehype",
+          "KaTeX",
+        ],
+        description:
+          "Επεξεργασία μεταδεδομένων, απόδοση Markdown και υποστήριξη μαθηματικών εκφράσεων.",
+      },
+      {
+        layer: "External Services",
+        technologies: ["Vercel Blob", "Cloudinary", "BandLab"],
+        description:
+          "Αποθήκευση δοκιμίων, φιλοξενία εικόνων και ενσωμάτωση μουσικού περιεχομένου.",
+      },
+      {
+        layer: "Development & Deployment",
+        technologies: [
+          "TypeScript",
+          "ESLint",
+          "Node.js Test Runner",
+          "Git",
+          "GitHub",
+          "Vercel",
+        ],
+        description:
+          "Έλεγχος τύπων, αυτοματοποιημένοι έλεγχοι, διαχείριση εκδόσεων και δημοσίευση της εφαρμογής.",
       },
     ],
+
+    // Αντιστοιχίζω το συγκεκριμένο διάγραμμα στο Portfolio.
+    architectureDiagram: portfolioArchitectureDiagram,
+
     challenges: [
       {
         title: "Dynamic Content Management",

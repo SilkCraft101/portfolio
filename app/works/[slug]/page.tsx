@@ -15,6 +15,7 @@ import { ProjectTechnologies } from "@/components/project-technologies";
 import { ProjectOverview } from "@/components/project-overview";
 import { ProjectProblemGoals } from "@/components/project-problem-goals";
 import { ProjectFeatures } from "@/components/project-features";
+import { ProjectArchitecture } from "@/components/project-architecture";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -65,31 +66,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* Αναθέτω την παρουσίαση των λειτουργιών σε ανεξάρτητο component που χρησιμοποειί το Dynamic Icon Mapping. */}
             <ProjectFeatures project={project} />
           </ProjectSection>
-          <ProjectSection number="04" title="Architecture & Tech Stack">
-            <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
-              {project.architecture.map((item) => (
-                <Stack
-                  key={item.layer}
-                  gap={3}
-                  p={5}
-                  borderWidth="1px"
-                  borderColor="border.subtle"
-                  borderRadius="lg"
-                >
-                  <Heading as="h3" fontSize="lg">
-                    {item.layer}
-                  </Heading>
-
-                  <Text color="accent" fontWeight="medium">
-                    {item.technologies.join(", ")}
-                  </Text>
-
-                  <Text color="fg.muted" lineHeight="tall">
-                    {item.description}
-                  </Text>
-                </Stack>
-              ))}
-            </SimpleGrid>
+          <ProjectSection
+            number="04"
+            title="Αρχιτεκτονική και τεχνολογίες"
+            subtitle="Architecture & Tech Stack"
+          >
+            {/* Αναθέτω την παρουσίαση της αρχιτεκτονικής σε ανεξάρτητο component, διατηρώντας τη δυναμική διαδρομή υπεύθυνη για τη σύνθεση των ενοτήτων του έργου. */}
+            <ProjectArchitecture project={project} />
           </ProjectSection>
           <ProjectSection number="05" title="Engineering Challenges">
             <Stack gap={4}>
