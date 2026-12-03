@@ -24,6 +24,11 @@ export type Project = {
   }[];
   // Επιτρέπω σε κάθε έργο να διαθέτει προαιρετικό αρχιτεκτονικό διάγραμμα σε σύνταξη Mermaid.
   architectureDiagram?: string;
+  // Ορίζω τις βασικές τεχνολογίες που παρουσιάζονται στη συμπαγή προεπισκόπηση του Technology Stack.
+  technologyHighlights?: {
+    name: string;
+    role: string;
+  }[];
   challenges: {
     title: string;
     problem: string;
@@ -158,6 +163,34 @@ export const projects: Project[] = [
 
     // Αντιστοιχίζω το συγκεκριμένο διάγραμμα στο Portfolio.
     architectureDiagram: portfolioArchitectureDiagram,
+
+    // Επιλέγω τις βασικές τεχνολογίες και περιγράφω συνοπτικά τον ρόλο κάθε τεχνολογίας στο έργο.
+    technologyHighlights: [
+      {
+        name: "Next.js",
+        role: "Routing & Rendering",
+      },
+      {
+        name: "React",
+        role: "UI Components",
+      },
+      {
+        name: "TypeScript",
+        role: "Type Safety",
+      },
+      {
+        name: "Chakra UI",
+        role: "Design System",
+      },
+      {
+        name: "Mermaid",
+        role: "Diagrams",
+      },
+      {
+        name: "Vercel",
+        role: "Hosting & Deployment",
+      },
+    ],
 
     challenges: [
       {

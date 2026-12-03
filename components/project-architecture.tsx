@@ -1,7 +1,6 @@
-import { SimpleGrid, Stack, Heading, Text, Wrap, Tag } from "@chakra-ui/react";
+import { SimpleGrid, Stack, Heading, Text } from "@chakra-ui/react";
 
 import type { Project } from "@/lib/projects";
-import { MermaidDiagram } from "@/components/mermaid-diagram";
 
 // Χρησιμοποιώ το κοινό μοντέλο Project ώστε το component να υποστηρίζει την αρχιτεκτονική διαφορετικών έργων.
 type ProjectArchitectureProps = {
@@ -10,51 +9,119 @@ type ProjectArchitectureProps = {
 
 export function ProjectArchitecture({ project }: ProjectArchitectureProps) {
   return (
-    // Οργανώνω τις κάρτες και το αρχιτεκτονικό διάγραμμα σε μία κοινή κατακόρυφη διάταξη.
-    <Stack gap={6} w="full">
-      {/* Προσαρμόζω τη διάταξη στο διαθέσιμο πλάτος της οθόνης. */}
-      <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={4} w="full">
-        {project.architecture.map((item) => (
-          <Stack
-            key={item.layer}
-            gap={4}
-            p={5}
-            borderWidth="1px"
-            borderColor="border.subtle"
-            borderRadius="lg"
-          >
-            {/* Παρουσιάζω την κατηγορία αρχιτεκτονικής ευθύνης. */}
-            <Heading as="h3" fontSize="lg">
-              {item.layer}
-            </Heading>
+    // Οργανώνω τις τέσσερις υποενότητες της αρχιτεκτονικής σε responsive διάταξη χωρίς περιορισμό του ύψους.
+    <SimpleGrid
+      columns={{ base: 1, md: 2, xl: 4 }}
+      gap={6}
+      w="full"
+      alignItems="start"
+    >
+      {/* Technology Stack */}
+      {project.technologyHighlights && (
+        <Stack
+          gap={4}
+          p={5}
+          minW={0}
+          borderWidth="1px"
+          borderColor="border.subtle"
+          borderRadius="lg"
+        >
+          <Heading as="h3" fontSize="lg">
+            Technology Stack
+          </Heading>
 
-            {/* Παρουσιάζω τον ρόλο της κατηγορίας στην εφαρμογή. */}
-            <Text color="fg.muted" fontSize="sm" lineHeight="tall">
-              {item.description}
-            </Text>
+          <Text color="fg.muted" fontSize="sm">
+            Οι βασικές τεχνολογίες και ο ρόλος τους στο έργο.
+          </Text>
 
-            {/* Χρησιμοποιώ το Wrap ώστε οι τεχνολογίες να
-                αναδιπλώνονται αυτόματα όταν δεν επαρκεί το πλάτος. */}
-            <Wrap gap={2} mt="auto">
-              {item.technologies.map((technology) => (
-                <Tag.Root
-                  key={technology}
-                  size="md"
-                  variant="outline"
-                  color="accent"
-                >
-                  <Tag.Label>{technology}</Tag.Label>
-                </Tag.Root>
-              ))}
-            </Wrap>
+          {/* Ανακτώ δυναμικά τις επιλεγμένες τεχνολογίες
+              από το μοντέλο δεδομένων του έργου. */}
+          <Stack gap={2}>
+            {project.technologyHighlights.map((technology) => (
+              // Παρουσιάζω το όνομα και τον ρόλο κάθε τεχνολογίας στην ίδια γραμμή, επιτρέποντας αυτόματη αναδίπλωση όταν δεν επαρκεί το διαθέσιμο πλάτος.
+              <Stack
+                key={technology.name}
+                direction="row"
+                alignItems="center"
+                flexWrap="wrap"
+                gap={2}
+                px={3}
+                py={2}
+                borderWidth="1px"
+                borderColor="border.subtle"
+                borderRadius="md"
+              >
+                <Text fontWeight="semibold" fontSize="sm">
+                  {technology.name}
+                </Text>
+
+                <Text color="fg.muted" fontSize="xs">
+                  {technology.role}
+                </Text>
+              </Stack>
+            ))}
           </Stack>
-        ))}
-      </SimpleGrid>
-
-      {/* Εμφανίζω το διάγραμμα μόνο όταν συγκεκριμένο project διαθέτει αρχιτεκτονικό διάγραμμα. */}
-      {project.architectureDiagram && (
-        <MermaidDiagram definition={project.architectureDiagram} />
+        </Stack>
       )}
-    </Stack>
+
+      {/* System Architecture */}
+      {project.architectureDiagram && (
+        <Stack
+          gap={4}
+          p={5}
+          minW={0}
+          borderWidth="1px"
+          borderColor="border.subtle"
+          borderRadius="lg"
+        >
+          <Heading as="h3" fontSize="lg">
+            System Architecture
+          </Heading>
+
+          {/* Απενεργοποιώ προσωρινά την παρουσίαση του διαγράμματος μέχρι να ολοκληρωθεί ο επανασχεδιασμός. */}
+          <Text color="fg.muted" fontSize="sm">
+            Υπό ανάπτυξη.
+          </Text>
+        </Stack>
+      )}
+
+      {/* Data Flow */}
+      {/* Διατηρώ προσωρινή θέση για το διάγραμμα ροής δεδομένων μέχρι να ολοκληρωθεί η υποδομή. */}
+      <Stack
+        gap={4}
+        p={5}
+        minW={0}
+        borderWidth="1px"
+        borderColor="border.subtle"
+        borderRadius="lg"
+      >
+        <Heading as="h3" fontSize="lg">
+          Data Flow
+        </Heading>
+
+        <Text color="fg.muted" fontSize="sm">
+          Υπό ανάπτυξη.
+        </Text>
+      </Stack>
+
+      {/* Implementation Highlights */}
+      {/* Διατηρώ προσωρινή θέση για την παρουσίαση επιλεγμένων αποσπασμάτων κώδικα. */}
+      <Stack
+        gap={4}
+        p={5}
+        minW={0}
+        borderWidth="1px"
+        borderColor="border.subtle"
+        borderRadius="lg"
+      >
+        <Heading as="h3" fontSize="lg">
+          Implementation Highlights
+        </Heading>
+
+        <Text color="fg.muted" fontSize="sm">
+          Υπό ανάπτυξη.
+        </Text>
+      </Stack>
+    </SimpleGrid>
   );
 }
