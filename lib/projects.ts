@@ -1,6 +1,7 @@
 // Εισάγω μόνο τον τύπο των επιτρεπόμενων κλειδιών, καθώς το μοντέλο δεδομένων δεν χρειάζεται τα ίδια τα εικονίδια.
 import type { ProjectIconKey } from "./project-icons";
 import { portfolioArchitectureDiagram } from "./project-diagrams";
+import type { technologyIconKey } from "./technology-icons";
 
 // Κοινή δομή δεδομένων για κάθε project.
 export type Project = {
@@ -24,10 +25,11 @@ export type Project = {
   }[];
   // Επιτρέπω σε κάθε έργο να διαθέτει προαιρετικό αρχιτεκτονικό διάγραμμα σε σύνταξη Mermaid.
   architectureDiagram?: string;
-  // Ορίζω τις βασικές τεχνολογίες που παρουσιάζονται στη συμπαγή προεπισκόπηση του Technology Stack.
+  // Ορίζω τις βασικές τεχνολογίες της προεπισκόπησης και περιορίζω τα εικονίδια στα διαθέσιμα αναγνωριστικά.
   technologyHighlights?: {
     name: string;
     role: string;
+    icon: technologyIconKey;
   }[];
   challenges: {
     title: string;
@@ -164,31 +166,37 @@ export const projects: Project[] = [
     // Αντιστοιχίζω το συγκεκριμένο διάγραμμα στο Portfolio.
     architectureDiagram: portfolioArchitectureDiagram,
 
-    // Επιλέγω τις βασικές τεχνολογίες και περιγράφω συνοπτικά τον ρόλο κάθε τεχνολογίας στο έργο.
+    // Αντιστοιχίζω κάθε τεχνολογία στον ρόλο και στο αντίστοιχο αναγνωριστικό εικονιδίου.
     technologyHighlights: [
       {
         name: "Next.js",
         role: "Routing & Rendering",
+        icon: "nextjs",
       },
       {
         name: "React",
         role: "UI Components",
+        icon: "react",
       },
       {
         name: "TypeScript",
         role: "Type Safety",
+        icon: "typescript",
       },
       {
         name: "Chakra UI",
         role: "Design System",
+        icon: "chakraui",
       },
       {
         name: "Mermaid",
         role: "Diagrams",
+        icon: "mermaid",
       },
       {
         name: "Vercel",
         role: "Hosting & Deployment",
+        icon: "vercel",
       },
     ],
 
