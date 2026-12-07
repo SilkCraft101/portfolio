@@ -54,8 +54,8 @@ architectureDiagram: portfolioArchitectureDiagram,
 
 ## Σχετική τεχνική τεκμηρίωση
 
-- [Project Data Model](project-lib.md)
-- [Project Architecture](project-architecture.md)
+- [Project Data Model](../../../docs/code/project-lib.md)
+- [Project Architecture](../../../docs/code/project-architecture.md)
 - [Mermaid Diagram](mermaid-diagram.md)
 - [Mermaid Renderer](mermaid-renderer.md)
 

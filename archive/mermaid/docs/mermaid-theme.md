@@ -58,8 +58,8 @@ themeVariables:
 
 ## Σχετική τεχνική τεκμηρίωση
 
-- [Chakra UI Provider](provider.md)
-- [Color Mode](color-mode.md)
+- [Chakra UI Provider](../../../docs/code/provider.md)
+- [Color Mode](../../../docs/code/color-mode.md)
 - [Mermaid Renderer](mermaid-renderer.md)
 - [Mermaid Diagram](mermaid-diagram.md)
 

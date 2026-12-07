@@ -100,7 +100,7 @@ const id = `mermaid-${crypto.randomUUID()}`;
 - [Mermaid Diagram](mermaid-diagram.md)
 - [Mermaid Theme](mermaid-theme.md)
 - [Project Diagrams](project-diagrams.md)
-- [Project Architecture](project-architecture.md)
+- [Project Architecture](../../../docs/code/project-architecture.md)
 
 ## Πηγές
 

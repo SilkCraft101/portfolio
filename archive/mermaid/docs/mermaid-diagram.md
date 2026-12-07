@@ -1,6 +1,6 @@
 # Mermaid Diagram
 
-**Αρχείο:** [project-diagrams.ts.txt](../lib/project-diagrams.ts.txt)
+**Αρχείο:** [mermaid-diagram.tsx.txt](../components/mermaid-diagram.tsx.txt)
 
 ## Σκοπός
 
@@ -86,4 +86,4 @@ const activeColorMode = colorMode;
 - [Mermaid Renderer](mermaid-renderer.md)
 - [Mermaid Theme](mermaid-theme.md)
 - [Project Diagrams](project-diagrams.md)
-- [Project Architecture](project-architecture.md)
+- [Project Architecture](../../../docs/code/project-architecture.md)
