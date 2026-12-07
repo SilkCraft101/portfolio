@@ -12,10 +12,14 @@
 
 ## Διάταξη και εμφάνιση
 
-- Χρήση `Badge` του Chakra UI.
+- Χρήση `Badge` του Chakra UI με `variant="outline"`.
 - Χρήση `Wrap` για αυτόματη αναδίπλωση των tags.
-- Στρογγυλεμένο περίγραμμα μέσω `borderRadius="full"`.
-- Χρήση του Semantic Token `accent` για το περίγραμμα.
+- Διακριτικό περίγραμμα μέσω `borderWidth="1px"`.
+- Χρήση του Semantic Token `border.subtle` για το περίγραμμα.
+- Χρήση του Semantic Token `fg.muted` για το κείμενο.
+- Στρογγυλοποίηση μέσω `borderRadius="md"`.
+- Συμπαγής εμφάνιση μέσω `px={3}` και `py={1}`.
+- Τυπογραφία με `fontSize="xs"` και `fontWeight="medium"`.
 - Συμβατότητα με Light και Dark Mode.
 
 ## Επαναχρησιμοποίηση

@@ -17,12 +17,15 @@ export function ProjectTechnologies({ project }: ProjectTechnologiesProps) {
       {project.technologies.map((technology) => (
         <Badge
           key={technology}
+          variant="outline"
           borderWidth="1px"
-          borderColor="accent"
-          borderRadius="full"
-          px={4}
-          py={1.5}
-          fontSize="sm"
+          borderColor="border.subtle"
+          borderRadius="md"
+          color="fg.muted"
+          fontWeight="medium"
+          px={3}
+          py={1}
+          fontSize="xs"
         >
           {technology}
         </Badge>
