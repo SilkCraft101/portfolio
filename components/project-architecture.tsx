@@ -83,25 +83,22 @@ export function ProjectArchitecture({ project }: ProjectArchitectureProps) {
       )}
 
       {/* System Architecture */}
-      {project.architectureDiagram && (
-        <Stack
-          gap={4}
-          p={5}
-          minW={0}
-          borderWidth="1px"
-          borderColor="border.subtle"
-          borderRadius="lg"
-        >
-          <Heading as="h3" fontSize="lg">
-            System Architecture
-          </Heading>
-
-          {/* Απενεργοποιώ προσωρινά την παρουσίαση του διαγράμματος μέχρι να ολοκληρωθεί ο επανασχεδιασμός. */}
-          <Text color="fg.muted" fontSize="sm">
-            Υπό ανάπτυξη.
-          </Text>
-        </Stack>
-      )}
+      {/* Διατηρώ προσωρινή θέση για το νέο αρχιτεκτονικό διάγραμμα React και SVG */}
+      <Stack
+        gap={4}
+        p={5}
+        minW={0}
+        borderWidth="1px"
+        borderColor="border.subtle"
+        borderRadius="lg"
+      >
+        <Heading as="h3" fontSize="lg">
+          System Architecture
+        </Heading>
+        <Text color="fg.muted" fontSize="sm">
+          Υπό ανάπτυξη.
+        </Text>
+      </Stack>
 
       {/* Data Flow */}
       {/* Διατηρώ προσωρινή θέση για το διάγραμμα

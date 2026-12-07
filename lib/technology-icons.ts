@@ -3,7 +3,6 @@ import {
   SiReact,
   SiTypescript,
   SiChakraui,
-  SiMermaid,
   SiVercel,
 } from "react-icons/si";
 
@@ -13,7 +12,7 @@ export const technologyIcons = {
   react: SiReact,
   typescript: SiTypescript,
   chakraui: SiChakraui,
-  mermaid: SiMermaid,
+
   vercel: SiVercel,
 };
 

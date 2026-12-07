@@ -1,6 +1,6 @@
 # Mermaid Theme
 
-**Αρχείο:** `lib/mermaid-theme.ts`
+**Αρχείο:** [mermaid-theme.ts.txt](../lib/mermaid-theme.ts.txt)
 
 ## Σκοπός
 

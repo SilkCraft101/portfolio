@@ -1,6 +1,6 @@
 # Mermaid Diagram
 
-**Αρχείο:** `components/mermaid-diagram.tsx`
+**Αρχείο:** [project-diagrams.ts.txt](../lib/project-diagrams.ts.txt)
 
 ## Σκοπός
 

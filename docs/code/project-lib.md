@@ -16,7 +16,6 @@
 | `goals`                | Στόχοι του έργου                                                             |
 | `features`             | Λειτουργίες του έργου με τίτλο, περιγραφή και αναγνωριστικό εικονιδίου       |
 | `architecture`         | Κατηγορίες αρχιτεκτονικών ευθυνών, τεχνολογίες και περιγραφές                |
-| `architectureDiagram`  | Προαιρετικός ορισμός αρχιτεκτονικού διαγράμματος Mermaid                     |
 | `technologyHighlights` | Προαιρετική συλλογή βασικών τεχνολογιών, ρόλων και αναγνωριστικών εικονιδίων |
 | `challenges`           | Τεχνικές προκλήσεις, προβλήματα και λύσεις                                   |
 | `results`              | Αποτελέσματα του έργου με τίτλο και περιγραφή                                |
@@ -66,7 +65,7 @@ features: {
 
 Έτσι διατηρείται ο διαχωρισμός των δεδομένων από την παρουσίαση.
 
-## Αρχιτεκτονική και διαγράμματα
+## Αρχιτεκτονική
 
 Το property `architecture` περιλαμβάνει τις κατηγορίες αρχιτεκτονικών ευθυνών, τις αντίστοιχες τεχνολογίες και τις περιγραφές τους.
 
@@ -84,15 +83,11 @@ architecture: {
 - `technologies`: Πίνακας τεχνολογιών της κατηγορίας.
 - `description`: Περιγραφή των αρχιτεκτονικών ευθυνών.
 
-Το προαιρετικό property `architectureDiagram` επιτρέπει σε κάθε έργο να διαθέτει ανεξάρτητο αρχιτεκτονικό διάγραμμα.
+Τα δεδομένα χρησιμοποιούνται από το `TechnologyStackDialog` για την αναλυτική παρουσίαση της αρχιτεκτονικής και των τεχνολογιών του έργου.
 
-```typescript
-architectureDiagram?: string;
-```
+Η προηγούμενη υποδομή διαγραμμάτων Mermaid έχει αρχειοθετηθεί. Το property `architectureDiagram` έχει αφαιρεθεί από το μοντέλο `Project`.
 
-Οι ορισμοί των διαγραμμάτων αποθηκεύονται στο `lib/project-diagrams.ts`, ενώ η αντιστοίχισή τους στα έργα πραγματοποιείται στο `lib/projects.ts`.
-
-Η υπάρχουσα υποδομή Mermaid διατηρείται προσωρινά μέχρι την αντικατάστασή της από διαγράμματα React και SVG.
+Η νέα δομή δεδομένων για τα διαγράμματα React και SVG δεν έχει ακόμη καθοριστεί.
 
 ## Technology Highlights
 
@@ -162,6 +157,6 @@ type TechnologyStackDialogProps = {
 - [Project Icons](project-icons.md)
 - [Project Features](project-features.md)
 - [Project Architecture](project-architecture.md)
-- [Project Diagrams](project-diagrams.md)
+- [Mermaid — Public Archive](../../archive/mermaid/README.md)
 - [Technology Icon Mapping](technology-icons.md)
 - [Technology Stack Dialog](technology-stack-dialog.md)

@@ -1,6 +1,6 @@
 # Project Diagrams
 
-**Αρχείο:** `lib/project-diagrams.ts`
+**Αρχείο:** [project-diagrams.ts.txt](../lib/project-diagrams.ts.txt)
 
 ## Σκοπός
 

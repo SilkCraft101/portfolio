@@ -19,7 +19,7 @@
 - Επισκόπηση έργου: Χρήση του `ProjectOverview` για την παρουσίαση του κειμένου και της προαιρετικής εικόνας σε responsive διάταξη.
 - Πρόβλημα και στόχοι: Χρήση του `ProjectProblemGoals` για την παρουσίαση του προβλήματος και τη δυναμική εμφάνιση των στόχων σε δύο διακριτές responsive κάρτες.
 - Λύση και βασικές λειτουργίες: Χρήση του `ProjectFeatures` για τη δυναμική παρουσίαση των λειτουργιών του έργου σε responsive κάρτες, με επιλογή εικονιδίων μέσω του Dynamic Icon Mapping.
-- Αρχιτεκτονική και τεχνολογίες: Χρήση του `ProjectArchitecture` για τη δυναμική παρουσίαση αρχιτεκτονικών κατηγοριών, Technology Tags και προαιρετικού αρχιτεκτονικού διαγράμματος Mermaid.
+- Αρχιτεκτονική και τεχνολογίες: Χρήση του `ProjectArchitecture` για την παρουσίαση τεσσάρων ανεξάρτητων responsive καρτών: Technology Stack, System Architecture, Data Flow και Implementation Highlights. Η κάρτα Technology Stack υποστηρίζει δυναμική παρουσίαση εικονιδίων και Dialog αναλυτικής παρουσίασης τεχνολογιών. Οι υπόλοιπες κάρτες παραμένουν προσωρινά υπό ανάπτυξη.
 - Engineering Challenges: Δυναμική παρουσίαση των τεχνικών προκλήσεων και των αντίστοιχων λύσεων.
 - Results: Δυναμική παρουσίαση των αποτελεσμάτων του έργου σε responsive grid καρτών.
 
@@ -42,4 +42,3 @@
 - [Project Features](project-features.md)
 - [Project Icons](project-icons.md)
 - [Project Architecture](project-architecture.md)
-- [Mermaid Diagram](mermaid-diagram.md)

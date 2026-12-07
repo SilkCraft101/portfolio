@@ -1,6 +1,6 @@
 # Mermaid Renderer
 
-**Αρχείο:** `lib/mermaid-renderer.ts`
+**Αρχείο:** [mermaid-renderer.ts.txt](../lib/mermaid-renderer.ts.txt)
 
 ## Σκοπός
 

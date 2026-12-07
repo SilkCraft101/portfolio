@@ -88,11 +88,12 @@
 
 Οι κάρτες System Architecture, Data Flow και Implementation Highlights εμφανίζουν προσωρινά μήνυμα υπό ανάπτυξη.
 
-Η υπάρχουσα υποδομή Mermaid διατηρείται χωρίς τροποποιήσεις μέχρι την αντικατάστασή της από διαγράμματα React και SVG.
+Η προηγούμενη υποδομή Mermaid έχει αρχειοθετηθεί και αφαιρεθεί από την ενεργή εφαρμογή.
+
+Η κάρτα System Architecture δεν εξαρτάται πλέον από το property `architectureDiagram` και παραμένει διαθέσιμη ως placeholder μέχρι την υλοποίηση των νέων διαγραμμάτων React και SVG.
 
 ## Εκκρεμότητες
 
-- Αρχειοθέτηση της υπάρχουσας υποδομής Mermaid.
 - Δημιουργία υποδομής διαγραμμάτων React και SVG.
 - Επανασχεδιασμός αρχιτεκτονικού διαγράμματος.
 - Υποστήριξη Zoom και Pan.
@@ -106,7 +107,7 @@
 - [Project Dynamic Route](project-dynamic-route.md)
 - [Technology Icon Mapping](technology-icons.md)
 - [Technology Stack Dialog](technology-stack-dialog.md)
-- [Mermaid Diagram](mermaid-diagram.md)
-- [Project Diagrams](project-diagrams.md)
-- [Mermaid Theme](mermaid-theme.md)
-- [Mermaid Renderer](mermaid-renderer.md)
+
+### Προηγούμενες υλοποιήσεις
+
+- [Mermaid — Public Archive](../../archive/mermaid/README.md)
