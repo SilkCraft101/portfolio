@@ -4,7 +4,9 @@ import {
   Stack,
   Text,
   Heading,
-  SimpleGrid,
+  Icon,
+  HStack,
+  Button,
 } from "@chakra-ui/react";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
@@ -16,6 +18,7 @@ import { ProjectOverview } from "@/components/project-overview";
 import { ProjectProblemGoals } from "@/components/project-problem-goals";
 import { ProjectFeatures } from "@/components/project-features";
 import { ProjectArchitecture } from "@/components/project-architecture";
+import { LuArrowRight, LuCircleCheck } from "react-icons/lu";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -107,26 +110,52 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </Stack>
           </ProjectSection>
           <ProjectSection number="06" title="Results">
-            <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
+            <Stack
+              gap={4}
+              p={5}
+              borderWidth="1px"
+              borderColor="border.subtle"
+              borderRadius="lg"
+            >
               {project.results.map((result) => (
-                <Stack
-                  key={result.title}
-                  gap={3}
-                  p={5}
-                  borderWidth="1px"
-                  borderColor="border.subtle"
-                  borderRadius="lg"
-                >
-                  <Heading as="h3" fontSize="lg" color="accent">
-                    {result.title}
-                  </Heading>
+                <Stack key={result.title}>
+                  {/* Το checkmark υποδηλώνει ένα επαληθευμένο αποτέλεσμα. */}
+                  <HStack gap={3}>
+                    <Icon color="green.fg" boxSize={5}>
+                      <LuCircleCheck />
+                    </Icon>
+
+                    <Heading as="h3" fontSize="md" color="fg">
+                      {result.title}
+                    </Heading>
+                  </HStack>
 
                   <Text color="fg.muted" lineHeight="tall">
                     {result.description}
                   </Text>
                 </Stack>
               ))}
-            </SimpleGrid>
+              {/* Εμφανίζω τον σύνδεσμο μόνο εφόσον υπάρχει διαθέσιμη τεχνική τεκμηρίωση για το έργο. */}
+              {project.links.documentation && (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  color="accent"
+                  borderColor="border.subtle"
+                  alignSelf="flex-start"
+                >
+                  <a
+                    href={project.links.documentation}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Τεχνική τεκμηρίωση
+                    <LuArrowRight />
+                  </a>
+                </Button>
+              )}
+            </Stack>
           </ProjectSection>
         </Stack>
       </Container>

@@ -52,6 +52,7 @@ export type Project = {
   links: {
     github?: string;
     demo?: string;
+    documentation?: string;
   };
 };
 
@@ -212,7 +213,7 @@ export const projects: Project[] = [
         problem:
           "Η ανάγκη παρουσίασης νέων τεχνικών έργων χωρίς επανάληψη του κώδικα.",
         solution:
-          "Δημιουργία κοινού μοντέλου δεδομέων, δυναμικής διαδρομής και επαναχρησιμοποιήσιμων components.",
+          "Δημιουργία κοινού μοντέλου δεδομένων, δυναμικής διαδρομής και επαναχρησιμοποιήσιμων components.",
       },
       {
         title: "Documentation Maintainability",
@@ -222,28 +223,28 @@ export const projects: Project[] = [
           "Σταδιακή αναδιοργάνωση της τεκμηρίωσης με έμφαση στην απλότητα, την ακρίβεια και τη συντηρησιμότητα.",
       },
     ],
+
+    // Καταγράφω μόνο αποτελέσματα που έχουν επιβεβαιωθεί μέσω τεχνικών ελέγχων και πραγματικής δημοσίευσης.
     results: [
       {
-        title: "Reusable Architecture",
-        description:
-          "Κοινή υποδομή παρουσίασης τεχνικών έργων μέσω δυναμικών διαδρομών και επαναχρησιμοποιήσιμων components.",
+        title: "32/32 Automated Tests",
+        description: "Επιτυχής ολοκλήρωση όλων των αυτοματοποιημένων ελέγχων.",
       },
       {
-        title: "Independent Content Publishing",
-        description:
-          "Δημοσίευση νέων δοκιμίων χωρίς αλλαγές στον πηγαίο κώδικα και νέο deployment.",
+        title: "0 ESLint Errors / Warnings",
+        description: "Επιτυχής ολοκλήρωση στατικού ελέγχου κώδικα.",
       },
       {
-        title: "Automated Testing",
-        description:
-          "18 αυτοματοποιημένα tests για την επεξεργασία και ανάκτηση των δοκιμίων.",
+        title: "Successful Production Build",
+        description: "Επιτυχής έλεγχος τύπων και δημιουργία production build.",
       },
       {
-        title: "Continuous Deployment",
+        title: "Live Production Deployment",
         description:
-          "αυτματοποιημένη δημοσίευση της εφαρμογής μέσω GitHub και Vercel.",
+          "Επιτυχής δημοσίευση της εφαρμογής μέσω GitHub και Vercel.",
       },
     ],
+
     thumbnail:
       "https://res.cloudinary.com/vvu8rq88/image/upload/v1796016434/portfolio-preview.png",
     heroImage:
@@ -258,6 +259,8 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/SilkCraft101/portfolio",
       demo: "https://silkcraft101.is-a.dev/",
+      documentation:
+        "https://github.com/SilkCraft101/portfolio/tree/main/docs/code",
     },
   },
 ];
