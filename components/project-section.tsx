@@ -1,4 +1,4 @@
-import { Box, Heading, Stack, Text } from "@chakra-ui/react";
+import { Box, Heading, Stack, Text, Separator } from "@chakra-ui/react";
 import type { ReactNode } from "react";
 
 type ProjectSectionProps = {
@@ -22,14 +22,24 @@ export function ProjectSection({
   return (
     <Box as="section" w="full" py={6}>
       <Stack gap={4}>
-        <Stack direction="row" align="center" gap={3}>
-          <Text color="accent" fontWeight="semibold">
+        {/* Διακριτικός οριζόντιος διαχωρισμός των ενοτήτων. */}
+        <Separator borderColor="border.subtle" />
+        <Stack direction="row" align="baseline" gap={3}>
+          <Text
+            color="accent"
+            fontSize={{ base: "lg", md: "2xl" }}
+            fontWeight="bold"
+          >
             {number}
           </Text>
 
           {/* Ο κύριος τίτλος και ο προαιρετικός αγγλικός υπότιτλος. */}
           <Stack gap={0}>
-            <Heading as="h2" fontSize="2xl">
+            <Heading
+              as="h2"
+              fontSize={{ base: "xl", md: "2xl" }}
+              fontWeight="bold"
+            >
               {title}
             </Heading>
 

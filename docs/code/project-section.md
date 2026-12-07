@@ -23,6 +23,15 @@
 - Χρήση Conditional Rendering για την εμφάνιση του υποτίτλου μόνο όταν υπάρχει.
 - Διατήρηση συμβατότητας με τις ενότητες που δεν διαθέτουν υπότιτλο.
 
+## Οπτική οργάνωση και τυπογραφία
+
+- Χρήση `Separator` με το semantic token `border.subtle`.
+- Στοίχιση αριθμού και τίτλου μέσω `align="baseline"`.
+- Responsive μέγεθος αρίθμησης (`lg`, `2xl`).
+- Responsive μέγεθος τίτλων (`xl`, `2xl`).
+- Χρήση `fontWeight="bold"` για ενίσχυση της οπτικής ιεραρχίας.
+- Διατήρηση συμβατότητας με Light και Dark Mode.
+
 ## Σχετικά αρχεία
 
 - [project-section.tsx](../../components/project-section.tsx)
