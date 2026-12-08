@@ -60,7 +60,7 @@ export function ProjectProblemGoals({ project }: ProjectProblemGoalsProps) {
         p={5}
         borderWidth="1px"
         borderColor="border.subtle"
-        borderRadius="xl"
+        borderRadius="lg"
         bg="philosophyCard"
       >
         <HStack gap={3}>

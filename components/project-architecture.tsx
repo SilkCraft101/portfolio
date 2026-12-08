@@ -14,7 +14,7 @@ export function ProjectArchitecture({ project }: ProjectArchitectureProps) {
     // Οργανώνω τις τέσσερις υποενότητες της αρχιτεκτονικής σε responsive διάταξη χωρίς περιορισμό του ύψους.
     <SimpleGrid
       columns={{ base: 1, md: 2, xl: 4 }}
-      gap={6}
+      gap={4}
       w="full"
       alignItems="start"
     >
