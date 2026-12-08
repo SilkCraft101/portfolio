@@ -7,6 +7,7 @@ import {
   Icon,
   HStack,
   Button,
+  SimpleGrid,
 } from "@chakra-ui/react";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
@@ -157,6 +158,58 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
             </Stack>
           </ProjectSection>
+          {/* Εμφανίζω την ενότητα μόνο εφόσον τουλάχιστον ένας από τους δύο πίνακες περιέχει δεδομένα. */}
+          {((project.limitations && project.limitations.length > 0) ||
+            (project.nextSteps && project.nextSteps.length > 0)) && (
+            <ProjectSection number="07" title="Limitations and Next Steps">
+              {/* Προσαρμόζω τη διάταξη σε μία στήλη στο Mobile και δύο στήλες από το breakpoint md. */}
+              <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w="full">
+                {/* Εμφανίζω την κάρτα περιορισμών μόνο εφόσον υπάρχουν διαθέσιμες καταχωρίσεις. */}
+                {project.limitations && project.limitations.length > 0 && (
+                  <Stack
+                    gap={4}
+                    p={5}
+                    borderWidth="1px"
+                    borderColor="border.subtle"
+                    borderRadius="lg"
+                  >
+                    <Heading as="h3" fontSize="sm" color="fg">
+                      Limitations
+                    </Heading>
+
+                    {/* Μετατρέπω κάθε περιορισμό σε στοιχείο Text, χρησιμοποιώντας τη συμβολοσειρά ως σταθερό και μοναδικό key. */}
+                    {project.limitations.map((limitation) => (
+                      <Text key={limitation} fontSize="sm" color="fg.muted">
+                        {limitation}
+                      </Text>
+                    ))}
+                  </Stack>
+                )}
+
+                {/* Εμφανίζω την κάρτα επόμενων βημάτων μόνο εφόσον υπάρχουν διαθέσιμες καταχωρίσεις. */}
+                {project.nextSteps && project.nextSteps.length > 0 && (
+                  <Stack
+                    gap={4}
+                    p={5}
+                    borderColor="border.subtle"
+                    borderWidth="1px"
+                    borderRadius="lg"
+                  >
+                    <Heading as="h3" fontSize="sm" color="fg">
+                      Next Steps
+                    </Heading>
+
+                    {/* Μετατρέπω κάθε επόμενη βήμα σε στοιχείο Text με το αντίστοιχο key. */}
+                    {project.nextSteps.map((nextStep) => (
+                      <Text key={nextStep} fontSize="sm" color="fg">
+                        {nextStep}
+                      </Text>
+                    ))}
+                  </Stack>
+                )}
+              </SimpleGrid>
+            </ProjectSection>
+          )}
         </Stack>
       </Container>
     </Box>
