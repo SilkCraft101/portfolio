@@ -15,22 +15,17 @@ type ProjectMetadataProps = {
 export function ProjectMetadata({ project }: ProjectMetadataProps) {
   return (
     <SimpleGrid
-      columns={{ base: 2, md: 4 }}
-      gap={6}
+      columns={2}
+      gap={{ base: 6, xl: 3 }}
       w="full"
-      py={6}
+      py={{ base: 6, xl: 3 }}
+      maxW="50ch"
       borderTopWidth="1px"
       borderBottomWidth="1px"
       borderColor="border.subtle"
     >
       {/* Περίοδος ανάπτυξης του έργου! */}
-      <HStack
-        gap={3}
-        align="start"
-        borderInlineEndWidth={{ base: "0", md: "1px" }}
-        borderColor="border.subtle"
-        pe={{ base: 0, md: 4 }}
-      >
+      <HStack gap={3} align="start">
         <Icon boxSize="22px" color="accent">
           <LuCalendarDays />
         </Icon>
@@ -45,13 +40,7 @@ export function ProjectMetadata({ project }: ProjectMetadataProps) {
       </HStack>
 
       {/* Τρέχουσα κατάσταση του έργου. */}
-      <HStack
-        gap={3}
-        align="start"
-        borderInlineEndWidth={{ base: "0", md: "1px" }}
-        borderColor="border.subtle"
-        pe={{ base: 0, md: 4 }}
-      >
+      <HStack gap={3} align="start">
         <Icon boxSize="22px" color="accent">
           <LuActivity />
         </Icon>
@@ -66,13 +55,7 @@ export function ProjectMetadata({ project }: ProjectMetadataProps) {
       </HStack>
 
       {/* Προσωπικός ρόλος στην ανάπτυξη του έργου! */}
-      <HStack
-        gap={3}
-        align="start"
-        borderInlineEndWidth={{ base: "0", md: "1px" }}
-        borderColor="border.subtle"
-        pe={{ base: 0, md: 4 }}
-      >
+      <HStack gap={3} align="start">
         <Icon boxSize="22px" color="accent">
           <LuUserRound />
         </Icon>

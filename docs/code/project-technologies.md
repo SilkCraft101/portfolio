@@ -2,7 +2,7 @@
 
 ## Σκοπός
 
-Το `components/project-technologies.tsx` παρουσιάζει τις τεχνολογίες κάθε έργου ως ξεχωριστά tags κάτω από το Project Metadata.
+Το `components/project-technologies.tsx` παρουσιάζει τις τεχνολογίες κάθε έργου ως ξεχωριστά tags μέσα στο Project Hero, αμέσως μετά το Project Metadata.
 
 ## Δεδομένα
 
@@ -15,8 +15,8 @@
 - Χρήση `Badge` του Chakra UI με `variant="outline"`.
 - Χρήση `Wrap` για αυτόματη αναδίπλωση των tags.
 - Διακριτικό περίγραμμα μέσω `borderWidth="1px"`.
-- Χρήση του Semantic Token `border.subtle` για το περίγραμμα.
-- Χρήση του Semantic Token `fg.muted` για το κείμενο.
+- Χρήση του Semantic Token `border` για το περίγραμμα.
+- Χρήση του Semantic Token `fg` για ενισχυμένη αναγνωσιμότητα του κειμένου.
 - Στρογγυλοποίηση μέσω `borderRadius="md"`.
 - Συμπαγής εμφάνιση μέσω `px={3}` και `py={1}`.
 - Τυπογραφία με `fontSize="xs"` και `fontWeight="medium"`.

@@ -12,9 +12,7 @@ import {
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
 import { ProjectHero } from "@/components/project-hero";
-import { ProjectMetadata } from "@/components/project-metadata";
 import { ProjectSection } from "@/components/project-section";
-import { ProjectTechnologies } from "@/components/project-technologies";
 import { ProjectOverview } from "@/components/project-overview";
 import { ProjectProblemGoals } from "@/components/project-problem-goals";
 import { ProjectFeatures } from "@/components/project-features";
@@ -42,10 +40,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <Container maxW="full" px={{ base: 4, md: 8, lg: 12 }}>
         <Stack gap={5} align="flex-start">
           <ProjectHero project={project} />
-          <ProjectMetadata project={project} />
-
-          {/* Ξεχωριστή παρουσίαση των τεχνολογιών του project. */}
-          <ProjectTechnologies project={project} />
           <ProjectSection
             number="01"
             title="Επισκόπηση έργου"

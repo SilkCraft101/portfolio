@@ -2,7 +2,7 @@
 
 ## Σκοπός
 
-Το `components/project-metadata.tsx` παρουσιάζει τα βασικά μεταδεδομένα κάθε έργου κάτω από το Project Hero.
+Το `components/project-metadata.tsx` παρουσιάζει τα βασικά μεταδεδομένα κάθε έργου μέσα στο Project Hero.
 
 ## Δεδομένα
 
@@ -17,11 +17,12 @@
 
 ## Διάταξη και εμφάνιση
 
-- Responsive διάταξη μέσω `SimpleGrid`.
-- Δύο στήλες στο `base` και τέσσερις από το `md`.
+- Διάταξη 2 × 2 μέσω `SimpleGrid`.
+- Responsive αποστάσεις και κατακόρυφο padding, με πιο συμπαγή εμφάνιση από το `xl`.
+- Περιορισμός του πλάτους μέσω `maxW="50ch"`.
 - Χρήση `HStack` για την οριζόντια διάταξη εικονιδίου και περιεχομένου.
 - Χρήση `Stack` για την κάθετη διάταξη ετικέτας και τιμής.
-- Κάθετα separators από το `md` μέσω του `borderInlineEndWidth`.
+- Οριζόντιες διαχωριστικές γραμμές στο επάνω και κάτω μέρος, χωρίς κάθετα separators.
 - Χρήση των Semantic Tokens `accent`, `fg.muted` και `border.subtle` για Light και Dark Mode.
 
 ## Εικονίδια

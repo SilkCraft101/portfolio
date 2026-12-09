@@ -19,9 +19,9 @@ export function ProjectTechnologies({ project }: ProjectTechnologiesProps) {
           key={technology}
           variant="outline"
           borderWidth="1px"
-          borderColor="border.subtle"
+          borderColor="border"
           borderRadius="md"
-          color="fg.muted"
+          color="fg"
           fontWeight="medium"
           px={3}
           py={1}

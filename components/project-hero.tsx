@@ -12,6 +12,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { FaGithub } from "react-icons/fa";
+import { ProjectMetadata } from "./project-metadata";
+import { ProjectTechnologies } from "./project-technologies";
 
 type ProjectHeroProps = {
   project: Project;
@@ -20,7 +22,7 @@ type ProjectHeroProps = {
 // Κοινή εισαγωγική ενότητα για όλα τα Projects.
 export function ProjectHero({ project }: ProjectHeroProps) {
   return (
-    // Στο desktop η φωτογραφία καλύπτει το Hero και το κείμενο ορίζει το ελάχιστο ύψος του.
+    // Στο desktop το κοινό κελί του grid χωρά ολόκληρο το περιεχόμενο και τη ζωγραφιά.
     // Στο mobile το κείμενο και η εικόνα παραμένουν σε διαδοχικές σειρές.
     <Box
       position="relative"
@@ -28,15 +30,18 @@ export function ProjectHero({ project }: ProjectHeroProps) {
       display="grid"
       w="full"
       alignItems="center"
-      rowGap={{ base: 4, lg: 0 }}
-      aspectRatio={{ lg: "3 / 1" }}
+      rowGap={{ base: 4, xl: 0 }}
+      gridTemplateColumns="minmax(0, 1fr)"
     >
       <Stack
-        gap={4}
-        align=""
-        w={{ base: "full", lg: "37%" }}
+        gap={{ base: 4, xl: 2 }}
+        align="flex-start"
+        w={{ base: "full", xl: "45%" }}
         position="relative"
         zIndex={1}
+        ps={{ base: 0, xl: "clamp(3rem, 4vw, 5rem)" }}
+        py={{ xl: 3 }}
+        gridArea={{ xl: "1 / 1" }}
       >
         {/* Το Breadcrumb δείχνει τη θέση του έργου στην ιστοσελίδα και επιτρέπει την επιστροφή στον κατάλογο των έργων. Ο τίτλος της τρέχουσας σελίδας προέρχεται δυναμικά από το project!!! */}
         <Breadcrumb.Root size="sm">
@@ -130,34 +135,45 @@ export function ProjectHero({ project }: ProjectHeroProps) {
             </Button>
           )}
         </HStack>
+        <ProjectMetadata project={project} />
+        <ProjectTechnologies project={project} />
       </Stack>
 
-      {/* Η εικόνα καλύπτει το Hero στο desktop διατηρώντας τις φυσικές αναλογίες της. Στις μικρότερες οθόνες εμφανίζεται κάτω από το περιεχόμενο (μέχρι να σκεφτώ κάτι καλύτερο). */}
+      {/* Το ψευδοστοιχείο κρατά χώρο στην αναλογία της ζωγραφιάς.
+          Αν το κείμενο χρειαστεί περισσότερο ύψος, το grid τεντώνει το πλαίσιο της εικόνας.
+          Το cover αγκυρώνεται δεξιά, ώστε η επιπλέον περικοπή να γίνεται στην περιοχή της μάσκας. */}
       <Box
-        position={{ lg: "absolute" }}
-        inset={{ lg: 0 }}
         w="full"
-        h={{ lg: "full" }}
+        gridArea={{ xl: "1 / 1" }}
+        alignSelf={{ xl: "stretch" }}
+        pos={{ xl: "relative" }}
+        _before={{
+          content: '""',
+          display: { base: "none", xl: "block" },
+          aspectRatio: project.heroImage.width / project.heroImage.height,
+        }}
         css={{
-          // Στο desktop η φωτογραφία μένει μερικώς ορατή πίσω από το κείμενο.
+          // Στο desktop η ζωγραφιά μένει μερικώς ορατή πίσω από το κείμενο.
           // Η δεύτερη μάσκα σβήνει τις πάνω και κάτω άκρες στο φόντο του θέματος.
           maskImage: {
             base: "linear-gradient(to right, transparent, black 2% 98%, transparent), linear-gradient(to bottom, transparent, black 5% 94%, transparent)",
-            lg: "linear-gradient(to right, transparent, rgb(0 0 0 / 24%) 24%, rgb(0 0 0 / 35%) 36%, black 48% 98%, transparent), linear-gradient(to bottom, transparent, black 5% 95%, transparent)",
+            xl: "linear-gradient(to right, transparent, rgb(0 0 0 / 8%) 24%, rgb(0 0 0 / 15%) 36%, black 55% 98%, transparent), linear-gradient(to bottom, transparent, black 5% 95%, transparent)",
           },
           maskComposite: "intersect",
           "& img": {
             width: "100%",
-            height: { base: "auto", lg: "100%" },
-            objectFit: { lg: "cover" },
-            objectPosition: { lg: "50% 30%" },
+            height: { base: "auto", xl: "100%" },
+            position: { xl: "absolute" },
+            inset: { xl: 0 },
+            objectFit: { xl: "cover" },
+            objectPosition: { xl: "right center" },
           },
         }}
       >
         <Image
           loading="eager"
           src={project.heroImage.src}
-          alt={`Προεπισκόπηση: ${project.title}`}
+          alt=""
           width={project.heroImage.width}
           height={project.heroImage.height}
           sizes="(min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
