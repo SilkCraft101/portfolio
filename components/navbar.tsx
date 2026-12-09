@@ -14,6 +14,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 
+import Image from "next/image";
 import { ColorModeButton } from "@/components/ui/color-mode";
 
 // Συγκεντρώνω τα κοινά styles και τα περνάω στα links με {...navLinkStyles}.
@@ -46,21 +47,44 @@ export function Navbar() {
     >
       <Container maxW="3xl">
         {/* Το Flex χωρίζει όνομα και επιλογές στα δύο άκρα. Το align τα κεντράρει κατακόρυφα. */}
-        <Flex align="center" justify="space-between" gap={3} py={3} flexWrap="wrap">
+        <Flex
+          align="center"
+          justify="space-between"
+          gap={3}
+          py={3}
+          flexWrap="wrap"
+        >
           {/* Με το asChild περνάω τα styles στο ίδιο το Link, χωρίς επιπλέον στοιχείο. */}
-          <Text
-            asChild
-            fontWeight="bold"
-            fontSize="lg"
-            letterSpacing="tight"
-            _hover={{
-              color: "accent",
-            }}
-            transition="color 0.2s ease"
-          >
-            <Link href="/">Alex Kotsolakis</Link>
-          </Text>
-
+          <HStack position="relative">
+            <Text
+              asChild
+              fontWeight="bold"
+              fontSize="lg"
+              letterSpacing="tight"
+              _hover={{
+                color: "accent",
+              }}
+              transition="color 0.2s ease"
+            >
+              <Link href="/">Alex Kotsolakis</Link>
+            </Text>
+            {/* Απόκρυψη εικόνας σε mobile */}
+            <Box hideBelow="md">
+              <Image
+                src="https://res.cloudinary.com/vvu8rq88/image/upload/v1796740541/navbar-mountain-v2.png"
+                alt=""
+                width={240}
+                height={80}
+                style={{
+                  position: "absolute",
+                  left: "110%",
+                  maxWidth: "none",
+                  top: "0px",
+                  opacity: 0.6,
+                }}
+              ></Image>
+            </Box>
+          </HStack>
           {/* Το HStack βάζει τα links και το κουμπί σε σειρά. Το Works οδηγεί στο /work και το About στο /about. */}
           <HStack gap={{ base: 3, md: 5 }} flexWrap="wrap">
             <Text asChild fontWeight="medium" fontSize="sm" {...navLinkStyles}>
