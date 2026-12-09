@@ -4,7 +4,7 @@ import {
   Stack,
   HStack,
   Text,
-  Grid,
+  Box,
   Breadcrumb,
 } from "@chakra-ui/react";
 import type { Project } from "@/lib/projects";
@@ -20,19 +20,24 @@ type ProjectHeroProps = {
 // Κοινή εισαγωγική ενότητα για όλα τα Projects.
 export function ProjectHero({ project }: ProjectHeroProps) {
   return (
-    // Σε κινητές συσκευές χρησιμοποιώ μία στήλη.
-    // Από το breakpoint md, κατανέμω τον διαθέσιμο χώρο σε αναλογία 40% για το κείμενο και 60% για την εικόνα.
-    // Το minmax(0, ...) επιτρέπει στις στήλες να συρρικνώνονται χωρίς το περιεχόμενο τους να επιβάλλει μεγαλυτερο πλάτος.
-    <Grid
-      templateColumns={{
-        base: "minmax(0, 1fr)",
-        md: "minmax(0, 2fr) minmax(0, 3fr)",
-      }}
-      gap={{ base: 6, md: 8 }}
-      alignItems="center"
+    // Στο desktop η φωτογραφία καλύπτει το Hero και το κείμενο ορίζει το ελάχιστο ύψος του.
+    // Στο mobile το κείμενο και η εικόνα παραμένουν σε διαδοχικές σειρές.
+    <Box
+      position="relative"
+      isolation="isolate"
+      display="grid"
       w="full"
+      alignItems="center"
+      rowGap={{ base: 4, lg: 0 }}
+      aspectRatio={{ lg: "3 / 1" }}
     >
-      <Stack gap={4} align="flex-start" w="full">
+      <Stack
+        gap={4}
+        align=""
+        w={{ base: "full", lg: "37%" }}
+        position="relative"
+        zIndex={1}
+      >
         {/* Το Breadcrumb δείχνει τη θέση του έργου στην ιστοσελίδα και επιτρέπει την επιστροφή στον κατάλογο των έργων. Ο τίτλος της τρέχουσας σελίδας προέρχεται δυναμικά από το project!!! */}
         <Breadcrumb.Root size="sm">
           <Breadcrumb.List>
@@ -61,7 +66,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         {/* Το responsive μέγεθος ενισχύει την οπτική ιεραρχία του τίτλου χωρίς να επιβαρύνει τις μικρές οθόνες!! */}
         <Heading
           as="h1"
-          fontSize={{ base: "3xl", md: "5xl", lg: "6xl" }}
+          fontSize={{ base: "3xl", md: "4xl", xl: "5xl", "2xl": "6xl" }}
           fontWeight="bold"
           letterSpacing="tight"
           lineHeight="1.1"
@@ -71,7 +76,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
 
         {/* Περιορίζω το μήκος των γραμμών για καλύτερη αναγνωρισιμότητα ακόμη και όταν το Hero καταλαμβάνει μεγάλο πλάτος. */}
         <Text
-          color="fg.muted"
+          color={{ base: "fg.muted", lg: "fg" }}
           fontSize={{ base: "md", lg: "lg" }}
           lineHeight="tall"
           maxW="50ch"
@@ -127,23 +132,37 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         </HStack>
       </Stack>
 
-      {/* Η Hero Image είναι ανεξάρτητη από το thumbnail του έργου και διατηρεί αναλογία 16:9 στην αναλυτική παρουσίαση. */}
-      <Image
-        // Η Heroo Image φφορτώνεται άμεσα, καθώς βρίκσεται στο αρχικό ορατό τμήμα της σελίδας.
-        loading="eager"
-        src={project.heroImage}
-        alt={`Προεπισκόπηση: ${project.title}`}
-        width={1600}
-        height={900}
-        sizes="(max-width: 767px) 100vw, 60vw"
-        style={{
-          width: "100%",
-          height: "auto",
-          aspectRatio: "16 / 9",
-          objectFit: "cover",
-          borderRadius: "12px",
+      {/* Η εικόνα καλύπτει το Hero στο desktop διατηρώντας τις φυσικές αναλογίες της. Στις μικρότερες οθόνες εμφανίζεται κάτω από το περιεχόμενο (μέχρι να σκεφτώ κάτι καλύτερο). */}
+      <Box
+        position={{ lg: "absolute" }}
+        inset={{ lg: 0 }}
+        w="full"
+        h={{ lg: "full" }}
+        css={{
+          // Στο desktop η φωτογραφία μένει μερικώς ορατή πίσω από το κείμενο.
+          // Η δεύτερη μάσκα σβήνει τις πάνω και κάτω άκρες στο φόντο του θέματος.
+          maskImage: {
+            base: "linear-gradient(to right, transparent, black 2% 98%, transparent), linear-gradient(to bottom, transparent, black 5% 94%, transparent)",
+            lg: "linear-gradient(to right, transparent, rgb(0 0 0 / 24%) 24%, rgb(0 0 0 / 35%) 36%, black 48% 98%, transparent), linear-gradient(to bottom, transparent, black 5% 95%, transparent)",
+          },
+          maskComposite: "intersect",
+          "& img": {
+            width: "100%",
+            height: { base: "auto", lg: "100%" },
+            objectFit: { lg: "cover" },
+            objectPosition: { lg: "50% 30%" },
+          },
         }}
-      />
-    </Grid>
+      >
+        <Image
+          loading="eager"
+          src={project.heroImage.src}
+          alt={`Προεπισκόπηση: ${project.title}`}
+          width={project.heroImage.width}
+          height={project.heroImage.height}
+          sizes="(min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
+        />
+      </Box>
+    </Box>
   );
 }

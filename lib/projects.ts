@@ -44,7 +44,7 @@ export type Project = {
   nextSteps?: string[];
   // Ξεχωριστές εικόνες για την κάρτα και την αναλυτική παρουσίαση του έργου.
   thumbnail: string;
-  heroImage: string;
+  heroImage: { src: string; width: number; height: number };
   // Προαιρετική εικόνα για την ενότητα επισκόπισης του έργου.
   overviewImage?: string;
   technologies: string[];
@@ -265,8 +265,11 @@ export const projects: Project[] = [
 
     thumbnail:
       "https://res.cloudinary.com/vvu8rq88/image/upload/v1796016434/portfolio-preview.png",
-    heroImage:
-      "https://res.cloudinary.com/vvu8rq88/image/upload/v1796015544/portfolio-hero-v1.png",
+    heroImage: {
+      src: "https://res.cloudinary.com/vvu8rq88/image/upload/v1796807041/portfolio-hero-v6.png",
+      width: 2172,
+      height: 724,
+    },
     overviewImage:
       "https://res.cloudinary.com/vvu8rq88/image/upload/v1796024188/portfolio-overview.png",
     technologies: ["Next.js", "React", "TypeScript", "Chakra UI"],
