@@ -153,11 +153,18 @@ export function ProjectHero({ project }: ProjectHeroProps) {
           aspectRatio: project.heroImage.width / project.heroImage.height,
         }}
         css={{
-          // Στο desktop η ζωγραφιά μένει μερικώς ορατή πίσω από το κείμενο.
-          // Η δεύτερη μάσκα σβήνει τις πάνω και κάτω άκρες στο φόντο του θέματος.
+          // Στο Light η ζωγραφιά εμφανίζεται νωρίτερα πίσω από το κείμενο.
+          // Στο Dark οι πλατύτερες διαβαθμίσεις απλώνουν τη μετάβαση προς το φόντο.
           maskImage: {
             base: "linear-gradient(to right, transparent, black 2% 98%, transparent), linear-gradient(to bottom, transparent, black 5% 94%, transparent)",
-            xl: "linear-gradient(to right, transparent, rgb(0 0 0 / 8%) 24%, rgb(0 0 0 / 15%) 36%, black 55% 98%, transparent), linear-gradient(to bottom, transparent, black 5% 95%, transparent)",
+            xl: "linear-gradient(to right, transparent, rgb(0 0 0 / 16%) 22%, rgb(0 0 0 / 34%) 40%, black 57% 96%, transparent), linear-gradient(to bottom, transparent, black 7% 92%, transparent)",
+          },
+          _dark: {
+            maskImage: {
+              xl: "linear-gradient(to right, transparent, rgb(0 0 0 / 9%) 26%, rgb(0 0 0 / 25%) 42%, black 64% 85%, rgb(0 0 0 / 55%) 94%, transparent), linear-gradient(to bottom, transparent, rgb(0 0 0 / 38%) 6%, black 21% 76%, rgb(0 0 0 / 58%) 90%, transparent)",
+            },
+            // Μειώνει τη φωτεινότητα του χαρτιού όπου η ζωγραφιά επικαλύπτει το Hero.
+            filter: { xl: "brightness(0.82)" },
           },
           maskComposite: "intersect",
           "& img": {
