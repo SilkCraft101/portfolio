@@ -41,6 +41,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <Stack gap={5} align="flex-start">
           <ProjectHero project={project} />
           <ProjectSection
+            underDevelopment={true}
             number="01"
             title="Επισκόπηση έργου"
             subtitle="Project Overview"
@@ -49,6 +50,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <ProjectOverview project={project} />
           </ProjectSection>
           <ProjectSection
+            underDevelopment={true}
             number="02"
             title="Πρόβλημα και στόχοι"
             subtitle="Problem & Goals"
@@ -57,6 +59,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <ProjectProblemGoals project={project} />
           </ProjectSection>
           <ProjectSection
+            underDevelopment={true}
             number="03"
             title="Λύση και βασικές λειτουργίες"
             subtitle="Solution & Key Features"
@@ -65,6 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <ProjectFeatures project={project} />
           </ProjectSection>
           <ProjectSection
+            underDevelopment={true}
             number="04"
             title="Αρχιτεκτονική και τεχνολογίες"
             subtitle="Architecture & Tech Stack"
@@ -72,7 +76,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* Αναθέτω την παρουσίαση της αρχιτεκτονικής σε ανεξάρτητο component, διατηρώντας τη δυναμική διαδρομή υπεύθυνη για τη σύνθεση των ενοτήτων του έργου. */}
             <ProjectArchitecture project={project} />
           </ProjectSection>
-          <ProjectSection number="05" title="Engineering Challenges">
+          <ProjectSection
+            underDevelopment={true}
+            number="05"
+            title="Engineering Challenges"
+          >
             <Stack gap={4}>
               {project.challenges.map((challenge) => (
                 <Stack
@@ -104,7 +112,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               ))}
             </Stack>
           </ProjectSection>
-          <ProjectSection number="06" title="Results">
+          <ProjectSection number="06" title="Results" underDevelopment={true}>
             <Stack
               gap={4}
               p={5}
@@ -155,7 +163,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {/* Εμφανίζω την ενότητα μόνο εφόσον τουλάχιστον ένας από τους δύο πίνακες περιέχει δεδομένα. */}
           {((project.limitations && project.limitations.length > 0) ||
             (project.nextSteps && project.nextSteps.length > 0)) && (
-            <ProjectSection number="07" title="Limitations and Next Steps">
+            <ProjectSection
+              number="07"
+              title="Limitations and Next Steps"
+              underDevelopment={true}
+            >
               {/* Προσαρμόζω τη διάταξη σε μία στήλη στο Mobile και δύο στήλες από το breakpoint md. */}
               <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w="full">
                 {/* Εμφανίζω την κάρτα περιορισμών μόνο εφόσον υπάρχουν διαθέσιμες καταχωρίσεις. */}

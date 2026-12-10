@@ -8,7 +8,8 @@ type ProjectSectionProps = {
   // Προαιρετικός αγγλικός υπότιτλος της ενότητας.
 
   subtitle?: string;
-
+  // Καθορίζει αν η ενότητα βρίσκεται υπό ανάπτυξη.
+  underDevelopment?: boolean;
   children: ReactNode;
 };
 
@@ -17,6 +18,7 @@ export function ProjectSection({
   number,
   title,
   subtitle,
+  underDevelopment = false,
   children,
 }: ProjectSectionProps) {
   return (
@@ -51,8 +53,14 @@ export function ProjectSection({
             )}
           </Stack>
         </Stack>
-
-        <Box>{children}</Box>
+        {/* Εμφανίζω προσωρινό μήνυμα όταν η ενότητα βρίσκεται υπό ανάπτυξη, διαφορετικά το περιεχόμενο της. */}
+        <Box>
+          {underDevelopment ? (
+            <Text color="fg.muted">Η ενότητα βρίσκεται υπό ανάπτυξη.</Text>
+          ) : (
+            children
+          )}
+        </Box>
       </Stack>
     </Box>
   );
