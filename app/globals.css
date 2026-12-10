@@ -1,3 +1,10 @@
+/* Κοινές ρυθμίσεις της υφής Washi για ολόκληρο το Portfolio. */
+:root {
+  --washi-texture: url("https://res.cloudinary.com/vvu8rq88/image/upload/f_webp,q_auto:good,w_768/v1796889007/washi-paper-v3.png");
+  --washi-size: 768px 512px;
+  --washi-blend-mode: overlay;
+}
+
 /* Το * επιλέγει όλα τα στοιχεία. Με border-box τα δηλωμένα width/height περιλαμβάνουν padding και border, όχι margin. */
 /* Δεν μηδενίζω εδώ margin/padding, ώστε να μην υπερισχύω των styles διάταξης του Chakra. */
 * {
@@ -14,6 +21,22 @@ body {
 /* Τα components του Chakra μπορούν να ορίζουν δικό τους font-family αντί να το κληρονομούν από το body. */
 body {
   font-family: var(--font-geist-sans), sans-serif;
+  isolation: isolate;
+  background-color: var(--chakra-colors-bg);
+}
+
+/* Ανεξάρτητο επίπεδο υφής Washi πίσω από το περιεχόμενο. */
+/* NOTE: τα θέλω και τα παθαίνω... */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--washi-texture);
+  background-repeat: repeat;
+  background-size: var(--washi-size);
+  pointer-events: none;
+  mix-blend-mode: var(--washi-blend-mode);
 }
 
 /* Το inherit παίρνει το χρώμα του γονέα και το none αφαιρεί την προεπιλεγμένη διακόσμηση. */

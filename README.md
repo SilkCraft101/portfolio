@@ -52,13 +52,32 @@
 
 Ο συνολικός επανασχεδιασμός της ιστοσελίδας μεταφέρεται στο Portfolio v2.0.
 
-#### 01 — Navbar
+#### 01 — Navbar & Global Washi Paper Theme
 
-- [x] Δημιουργία διακοσμητικής ιαπωνικής εικόνας με διαφανές φόντο.
+##### Global Washi Paper Theme
+
+- [x] Δημιουργία καθολικής υφής Washi.
+- [x] Βελτιστοποίηση εικόνας μέσω Cloudinary και WebP.
+- [x] Κεντρική διαχείριση μέσω CSS Custom Properties.
+- [x] Ενσωμάτωση στη χρωματική παλέτα Light και Dark Mode.
+
+##### Navbar
+
+- [x] Εναρμόνιση του Navbar με το Washi Paper Theme.
+- [x] Δημιουργία διακοσμητικού μοτίβου Ryūsui.
 - [x] Φιλοξενία της εικόνας στο Cloudinary.
-- [x] Ενσωμάτωση της εικόνας δίπλα στο όνομα.
-- [x] Επαλήθευση εμφάνισης σε Desktop, Mobile, Light και Dark Mode.
-- [x] Έλεγχος προσβασιμότητας και απόδοσης.
+- [x] Ενσωμάτωση στο κέντρο του Separator.
+- [x] Αισθητική προσαρμογή ανά Color Mode.
+- [x] Τελικός έλεγχος responsive εμφάνισης, προσβασιμότητας και απόδοσης.
+
+##### Animated Japanese Lantern
+
+- [ ] Μελέτη SVG.
+- [ ] Μελέτη CSS Animations.
+- [ ] Σχεδιασμός και υλοποίηση παραδοσιακού φαναριού.
+- [ ] Υποστήριξη Light και Dark Mode.
+- [ ] Υποστήριξη prefers-reduced-motion.
+- [ ] Τεχνικοί και αισθητικοί έλεγχοι.
 
 #### 02 — Engineering Case Study Template
 

@@ -30,7 +30,7 @@ const navLinkStyles = {
 export function Navbar() {
   return (
     // Το sticky μαζί με top={0} κρατά την πλοήγηση στην κορυφή, μέσα στα όρια του γονέα της.
-    // Το bg/80 δίνει 80% αδιαφάνεια στο φόντο και το backdropFilter θολώνει το περιεχόμενο πίσω του.
+    // Το αδιαφανές φόντο και το ανεξάρτητο επίπεδο υφής Washi διατηρούν την αισθητική συνοχή και την αναγνωσιμότητα κατά το scrolling.
     // Το zIndex καθορίζει τη σειρά επικάλυψης και το border.subtle παίρνει χρώμα από το θέμα.
     <Box
       as="nav"
@@ -38,12 +38,23 @@ export function Navbar() {
       position="sticky"
       top={0}
       zIndex={10}
-      bg="bg/80"
-      backdropFilter="blur(10px)"
+      bg="bg"
+      isolation="isolate"
       borderBottomWidth="1px"
       borderColor="border.subtle"
       lang="en"
       aria-label="Main navigation"
+      _before={{
+        content: '""',
+        position: "absolute",
+        inset: 0,
+        zIndex: -1,
+        backgroundImage: "var(--washi-texture)",
+        backgroundRepeat: "repeat",
+        backgroundSize: "var(--washi-size)",
+        mixBlendMode: "var(--washi-blend-mode)",
+        pointerEvents: "none",
+      }}
     >
       <Container maxW="3xl">
         {/* Το Flex χωρίζει όνομα και επιλογές στα δύο άκρα. Το align τα κεντράρει κατακόρυφα. */}
@@ -55,7 +66,7 @@ export function Navbar() {
           flexWrap="wrap"
         >
           {/* Με το asChild περνάω τα styles στο ίδιο το Link, χωρίς επιπλέον στοιχείο. */}
-          <HStack position="relative">
+          <HStack>
             <Text
               asChild
               fontWeight="bold"
@@ -68,24 +79,8 @@ export function Navbar() {
             >
               <Link href="/">Alex Kotsolakis</Link>
             </Text>
-            {/* Απόκρυψη εικόνας σε mobile */}
-            <Box hideBelow="md">
-              <Image
-                src="https://res.cloudinary.com/vvu8rq88/image/upload/v1796740541/navbar-mountain-v2.png"
-                alt=""
-                width={240}
-                height={80}
-                style={{
-                  position: "absolute",
-                  left: "110%",
-                  maxWidth: "none",
-                  top: "0px",
-                  opacity: 0.6,
-                }}
-              ></Image>
-            </Box>
           </HStack>
-          {/* Το HStack βάζει τα links και το κουμπί σε σειρά. Το Works οδηγεί στο /work και το About στο /about. */}
+          {/* Το HStack βάζει τα links και το κουμπί σε σειρά. Το Works οδηγεί στο /works και το About στο /about. */}
           <HStack gap={{ base: 3, md: 5 }} flexWrap="wrap">
             <Text asChild fontWeight="medium" fontSize="sm" {...navLinkStyles}>
               <Link href="/works">Works</Link>
@@ -115,6 +110,25 @@ export function Navbar() {
           </HStack>
         </Flex>
       </Container>
+      {/* Διακοσμητικό μοτίβο Ryusui στο κέντρο του Separator. */}
+      <Box
+        hideBelow="md"
+        position="absolute"
+        bottom={0}
+        left="50%"
+        transform="translate(-50%, 50%)"
+        pointerEvents="none"
+        _dark={{
+          opacity: 0.7,
+        }}
+      >
+        <Image
+          src="https://res.cloudinary.com/vvu8rq88/image/upload/f_webp,q_auto:good,w_640/v1796890915/navbar-ryusui-v2.png"
+          alt=""
+          width={320}
+          height={107}
+        />
+      </Box>
     </Box>
   );
 }
