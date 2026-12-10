@@ -71,19 +71,47 @@ export function Hero() {
               </Heading>
 
               <Text color="fg.muted" lineHeight="tall">
-                Indie Developer / Artist / Networking and Telecommunications.
+                Indie Developer / Artist / Writer.
               </Text>
             </Stack>
-            {/* Το src είναι URL από το Cloudinary, επιτρεπόμενο μέσω remotePatterns στο next.config.ts. */}
-            {/* Τα width/height δίνουν αναλογία και αρχικές διαστάσεις· το CSS επηρεάζει το τελικό μέγεθος. */}
-            {/* Το alt περιγράφει την εικόνα όταν δεν προβάλλεται ή διαβάζεται με screen reader. */}
-            <Image
-              src="https://res.cloudinary.com/vvu8rq88/image/upload/v1794304237/jumping-spider-minimal-signed.png"
-              width={120}
-              height={120}
-              alt="My Profile Picture"
-              style={imageStyle}
-            />
+            {/* Οι εικόνες φιλοξενούνται στο Cloudinary και βελτιστοποιούνται σε WebP μέσω URL transformations. */}
+            {/* Τα RemotePatterns στο next.config.ts επιτρέπουν τη φόρτωση των εξωτερικών εικόνων. */}
+            {/* Τα width/height καθορίζουν τις αρχικές διαστάσεις και την αναλογία της εικόνας. */}
+            {/* Το alt παρέχει εναλλακτική περιγραφή για λόγους προσβασιμότητας. */}
+            {/* Το Conditional Styling επιτρέπει την εναλλαγή εικόνων χωρίς React Hook ή νέο Client Component. */}
+            {/* Το translateY μετακινεί οπτικά την εικόνα κατά 20px χωρίς να επηρεάζει τη ροή του layout. */}
+            {/* Η εικόνα light εικόνα εμφανίζεται από προεπιλογή και αποκτύπτεται στο Dark Mode μέσω του _dark. */}
+            <Box
+              transform="translateY(20px)"
+              display="block"
+              _dark={{
+                display: "none",
+              }}
+            >
+              <Image
+                src="https://res.cloudinary.com/vvu8rq88/image/upload/f_webp,q_auto:good,w_384/v1796896475/profile-light.png"
+                width={144}
+                height={144}
+                alt="My Profile Picture"
+                style={imageStyle}
+              />
+            </Box>
+            {/* Η dark εικόνα κρύβεται από προεπιλογή και εμφανίζεται μέσω του _dark στο Dark Mode. */}
+            <Box
+              transform="translateY(20px)"
+              display="none"
+              _dark={{
+                display: "block",
+              }}
+            >
+              <Image
+                src="https://res.cloudinary.com/vvu8rq88/image/upload/f_webp,q_auto:good,w_384/v1796896475/profile-dark.png"
+                width={144}
+                height={144}
+                alt="My Profile Picture"
+                style={imageStyle}
+              />
+            </Box>
           </Flex>
 
           <Flex w="full" align="center" justify="center" mt={0} mb={4}>
