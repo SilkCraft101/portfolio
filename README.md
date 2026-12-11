@@ -404,3 +404,11 @@ npm run validate
 Η τεκμηρίωση ενημερώνεται παράλληλα με την ανάπτυξη, με έμφαση στην ακρίβεια, την απλότητα και την εύκολη συντήρηση.
 
 Οι προηγούμενες εκδόσεις παραμένουν διαθέσιμες στο Git History.
+
+## Licence
+
+Copyright © 2026 SilkCraft101. All Rights Reserved.
+
+This project is publicly available for portfolio, demonstration, and professional evaluation purposes only.
+
+See the [LICENSE](./LICENSE) file for details.
