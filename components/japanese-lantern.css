@@ -1,0 +1,72 @@
+/* Καταχωρίζω την κοινή ένταση φωτισμού ως αριθμητική
+   μεταβλητή, ώστε να υποστηρίζει ομαλό animation.
+   Ενεργοποιώ την κληρονομικότητα, ώστε τα θυγατρικά
+   SVG στοιχεία να μπορούν να χρησιμοποιούν την ίδια τιμή. */
+@property --lantern-intensity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Μεταβάλλω την κοινή ένταση φωτισμού αντί για
+   μεμονωμένες CSS ιδιότητες, ώστε να συγχρονίσω
+   τον εσωτερικό και τον εξωτερικό φωτισμό. */
+@keyframes flicker {
+  0% {
+    --lantern-intensity: 0.95;
+  }
+  7% {
+    --lantern-intensity: 0.82;
+  }
+  12% {
+    --lantern-intensity: 1;
+  }
+  21% {
+    --lantern-intensity: 0.88;
+  }
+  26% {
+    --lantern-intensity: 0.96;
+  }
+  34% {
+    --lantern-intensity: 0.8;
+  }
+  41% {
+    --lantern-intensity: 0.98;
+  }
+  53% {
+    --lantern-intensity: 0.9;
+  }
+  59% {
+    --lantern-intensity: 1;
+  }
+  68% {
+    --lantern-intensity: 0.84;
+  }
+  73% {
+    --lantern-intensity: 0.97;
+  }
+  85% {
+    --lantern-intensity: 0.86;
+  }
+  92% {
+    --lantern-intensity: 1;
+  }
+  100% {
+    --lantern-intensity: 0.95;
+  }
+}
+
+.japanese-lantern {
+  /* Εφαρμόζω το animation στο γονικό SVG, ώστε τα θυγατρικά στοιχεία να κληρονομούν την ίδια μεταβαλλόμενη ένταση φωτισμού. */
+  animation: flicker 5s linear infinite;
+  /* Συνδέω την ένταση του εξωτερικού φωτοστέφανου με την κοινή μεταβλητή φωτισμού. */
+  filter: drop-shadow(0 0 8px rgb(255 180 60 / var(--lantern-intensity)));
+}
+
+#lantern-light {
+  /* Συνδέω την αδιαφάνεια του εσωτερικού φωτισμού με την κοινή μεταβλητή έντασης. */
+  opacity: var(--lantern-intensity);
+
+  /* Ενισχύω τη φωτεινότητα του εσωτερικού φωτισμού χωρίς να μεταβάλλω τη γεωμετρία του SVG. */
+  filter: brightness(3);
+}

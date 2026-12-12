@@ -4,6 +4,7 @@
 
 // Το Next Link χειρίζεται τις εσωτερικές διαδρομές. Το Chakra Link εισάγεται ως ChakraLink για να ξεχωρίζει.
 import Link from "next/link";
+import JapaneseLantern from "./japanese-lantern";
 
 import {
   Box,
@@ -67,6 +68,7 @@ export function Navbar() {
         >
           {/* Με το asChild περνάω τα styles στο ίδιο το Link, χωρίς επιπλέον στοιχείο. */}
           <HStack>
+            <JapaneseLantern />
             <Text
               asChild
               fontWeight="bold"

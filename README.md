@@ -72,12 +72,23 @@
 
 ##### Animated Japanese Lantern
 
-- [ ] Μελέτη SVG.
-- [ ] Μελέτη CSS Animations.
-- [ ] Σχεδιασμός και υλοποίηση παραδοσιακού φαναριού.
-- [ ] Υποστήριξη Light και Dark Mode.
+- [x] Μελέτη SVG Fundamentals, Structure, Gradients και Styling.
+- [x] Μελέτη CSS Keyframes, Animation και Drop Shadow.
+- [x] Μελέτη CSS Custom Properties και @property.
+- [x] Επιλογή και προσαρμογή παραδοσιακού ιαπωνικού φαναριού.
+- [x] Δημιουργία ανεξάρτητου React component με Inline SVG.
+- [x] Προσομοίωση εσωτερικού φωτισμού μέσω Radial Gradient.
+- [x] Δημιουργία εξωτερικού φωτοστέφανου μέσω CSS Drop Shadow.
+- [x] Προσομοίωση φυσικού τρεμοπαίγματος φλόγας.
+- [x] Συγχρονισμός εσωτερικού και εξωτερικού φωτισμού μέσω κοινής CSS Custom Property.
+- [x] Διαχωρισμός της δομής SVG από τη συμπεριφορά CSS.
+- [x] Υποστήριξη Light και Dark Mode.
 - [ ] Υποστήριξη prefers-reduced-motion.
-- [ ] Τεχνικοί και αισθητικοί έλεγχοι.
+- [x] Τεχνικοί και αισθητικοί έλεγχοι.
+- [x] Full Validation μέσω npm run validate.
+- [x] Τελική επαλήθευση στο production περιβάλλον.
+
+[Τεχνική τεκμηρίωση Japanese Lantern](docs/code/japanese-lantern.md)
 
 ##### Personal Visual Identity
 

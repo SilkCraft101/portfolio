@@ -53,6 +53,23 @@
 - Βελτιστοποίηση της εικόνας μέσω Cloudinary σε WebP, με πλάτος 640 px.
 - Μείωση μεγέθους από 574.4 KiB σε 15.1 KiB (97,37%).
 
+## Animated Japanese Lantern
+
+Ενσωματώνω ένα παραδοσιακό ιαπωνικό χάρτινο φανάρι δίπλα στο όνομά μου, ως μέρος της αισθητικής Wabi-Sabi.
+
+- Χρήση ανεξάρτητου React component `JapaneseLantern`.
+- Ενσωμάτωση του γραφικού ως Inline SVG.
+- Προσομοίωση εσωτερικού φωτισμού μέσω Radial Gradient.
+- Δημιουργία θερμού εξωτερικού φωτοστέφανου μέσω `drop-shadow()`.
+- Προσομοίωση τρεμοπαίγματος φλόγας μέσω CSS Keyframes.
+- Συγχρονισμός του φωτισμού μέσω της κοινής CSS Custom Property `--lantern-intensity`.
+- Διαχωρισμός της γεωμετρίας SVG από τη συμπεριφορά CSS.
+- Διατήρηση της λειτουργικότητας σε Light και Dark Mode.
+
+Η λογική του animation παραμένει ανεξάρτητη από τη λογική πλοήγησης του Navbar.
+
+Η αναλυτική υλοποίηση περιγράφεται στην [τεχνική τεκμηρίωση του Japanese Lantern](japanese-lantern.md).
+
 ## Σχετικά αρχεία
 
 - [navbar.tsx](../../components/navbar.tsx)
@@ -60,6 +77,9 @@
 - [color-mode.tsx](../../components/ui/color-mode.tsx)
 - [provider.tsx](../../components/ui/provider.tsx)
 - [globals.css](../../app/globals.css)
+- [japanese-lantern.tsx](../../components/japanese-lantern.tsx)
+- [japanese-lantern.css](../../components/japanese-lantern.css)
+- [Japanese Lantern](japanese-lantern.md)
 
 ## Πηγές
 
