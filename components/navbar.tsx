@@ -31,7 +31,7 @@ const navLinkStyles = {
 export function Navbar() {
   return (
     // Το sticky μαζί με top={0} κρατά την πλοήγηση στην κορυφή, μέσα στα όρια του γονέα της.
-    // Το αδιαφανές φόντο και το ανεξάρτητο επίπεδο υφής Washi διατηρούν την αισθητική συνοχή και την αναγνωσιμότητα κατά το scrolling.
+    // Το αδιαφανές φόντο διατηρεί τη χρωματική συνοχή και την αναγνωσιμότητα κατά το scrolling.
     // Το zIndex καθορίζει τη σειρά επικάλυψης και το border.subtle παίρνει χρώμα από το θέμα.
     <Box
       as="nav"
@@ -45,17 +45,6 @@ export function Navbar() {
       borderColor="border.subtle"
       lang="en"
       aria-label="Main navigation"
-      _before={{
-        content: '""',
-        position: "absolute",
-        inset: 0,
-        zIndex: -1,
-        backgroundImage: "var(--washi-texture)",
-        backgroundRepeat: "repeat",
-        backgroundSize: "var(--washi-size)",
-        mixBlendMode: "var(--washi-blend-mode)",
-        pointerEvents: "none",
-      }}
     >
       <Container maxW="3xl">
         {/* Το Flex χωρίζει όνομα και επιλογές στα δύο άκρα. Το align τα κεντράρει κατακόρυφα. */}

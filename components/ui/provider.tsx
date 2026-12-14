@@ -86,12 +86,12 @@ const config = defineConfig({
           },
         },
 
-        // Το φόντο είναι cream στο light και βαθύ καφέ στο dark.
+        // Το καθολικό φόντο χρησιμοποιεί Ivory στο Light Mode και Charcoal στο Dark Mode.
         bg: {
           DEFAULT: {
             value: {
-              _light: "#F4E8D8",
-              _dark: "#1B1214",
+              _light: "#FCF4EE",
+              _dark: "#15161A",
             },
           },
         },
