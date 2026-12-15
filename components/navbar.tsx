@@ -15,7 +15,6 @@ import {
   Text,
 } from "@chakra-ui/react";
 
-import Image from "next/image";
 import { ColorModeButton } from "@/components/ui/color-mode";
 
 // Συγκεντρώνω τα κοινά styles και τα περνάω στα links με {...navLinkStyles}.
@@ -101,25 +100,6 @@ export function Navbar() {
           </HStack>
         </Flex>
       </Container>
-      {/* Διακοσμητικό μοτίβο Ryusui στο κέντρο του Separator. */}
-      <Box
-        hideBelow="md"
-        position="absolute"
-        bottom={0}
-        left="50%"
-        transform="translate(-50%, 50%)"
-        pointerEvents="none"
-        _dark={{
-          opacity: 0.7,
-        }}
-      >
-        <Image
-          src="https://res.cloudinary.com/vvu8rq88/image/upload/f_webp,q_auto:good,w_640/v1796890915/navbar-ryusui-v2.png"
-          alt=""
-          width={320}
-          height={107}
-        />
-      </Box>
     </Box>
   );
 }
