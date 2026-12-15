@@ -62,7 +62,7 @@ export default function EssaysPage() {
               p={{ base: 5, md: 7 }}
               py={{ base: 12, md: 16 }}
               h="full"
-              bg="learningCard"
+              bg="bg.card"
               transition="transform 0.2s ease"
               _hover={{ transform: "translateY(-4px)" }}
             >
@@ -87,7 +87,7 @@ export default function EssaysPage() {
               p={{ base: 5, md: 7 }}
               py={{ base: 12, md: 16 }}
               h="full"
-              bg="philosophyCard"
+              bg="bg.card"
               transition="transform 0.2s ease"
               _hover={{ transform: "translateY(-4px)" }}
             >
@@ -111,7 +111,7 @@ export default function EssaysPage() {
               p={{ base: 5, md: 7 }}
               py={{ base: 12, md: 16 }}
               h="full"
-              bg="philosophyCard"
+              bg="bg.card"
               transition="transform 0.2s ease"
               _hover={{ transform: "translateY(-4px)" }}
             >
@@ -133,7 +133,7 @@ export default function EssaysPage() {
               p={{ base: 5, md: 7 }}
               py={{ base: 12, md: 16 }}
               h="full"
-              bg="learningCard"
+              bg="bg.card"
               transition="transform 0.2s ease"
               _hover={{ transform: "translateY(-4px)" }}
             >

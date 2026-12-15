@@ -26,63 +26,35 @@ const config = defineConfig({
         fg: {
           DEFAULT: {
             value: {
-              _light: "#2B1B23",
+              _light: "#292725",
               _dark: "#F4E8D6",
             },
           },
 
-          // Πιο ήπιο χρώμα για τις παραγράφους: ζεστό καφέ στο light, μπεζ στο dark.
+          // Δευτερεύον κείμενο σε ουδέτερες αποχρώσεις του γκρι.
           muted: {
             value: {
-              _light: "#70584F",
-              _dark: "#C6B0A3",
+              _light: "#655E58",
+              _dark: "#B8B4AF",
             },
           },
         },
 
-        learningCard: {
-          value: {
-            _light: "#F0D8B9",
-            _dark: "#35251F",
-          },
-        },
-
-        philosophyCard: {
-          value: {
-            _light: "#EBD3D5",
-            _dark: "#38232D",
-          },
-        },
-
-        drillCard: {
-          value: {
-            _light: "#F0D8B9",
-            _dark: "#35251F",
-          },
-        },
-
-        currentMusicCard: {
-          value: {
-            _light: "#EBD3D5",
-            _dark: "#38232D",
-          },
-        },
-
-        // Διακριτικό περίγραμμα σε ζεστές αποχρώσεις, όπως η γραμμή κάτω από το navbar.
+        // Διακριτικά περιγράμματα που εναρμονίζονται με το Ivory και το Charcoal.
         border: {
           subtle: {
             value: {
-              _light: "#D8C1AD",
-              _dark: "#493039",
+              _light: "#DED3C9",
+              _dark: "#35363C",
             },
           },
         },
 
-        // Σκούρο ροζ στο light και απαλό ροζ στο dark για το hover των links.
+        // Κόκκινες αποχρώσεις για το hover των links, εμπνευσμένες από την ιαπωνική αισθητική.
         linkHover: {
           value: {
-            _light: "#8C405E",
-            _dark: "#D79AA8",
+            _light: "#A63D32",
+            _dark: "#E08B76",
           },
         },
 
@@ -92,6 +64,13 @@ const config = defineConfig({
             value: {
               _light: "#FCF4EE",
               _dark: "#15161A",
+            },
+          },
+          // Ενιαίο χρώμα επιφάνειας για όλα τα Cards ανά Color Mode.
+          card: {
+            value: {
+              _light: "#F5EBE2",
+              _dark: "#202126",
             },
           },
         },

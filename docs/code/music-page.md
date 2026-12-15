@@ -2,7 +2,7 @@
 
 Στο `/music` παρουσιάζω τη μουσική ως προσωπική δημιουργική δραστηριότητα. Οι τρεις παράγραφοι περιγράφουν τη σχέση μου με τη μουσική, τη μετάβαση από Drill Beats σε Lo-Fi και Liminal συνθέσεις και τη σύντομη συνεργασία μου με το Lo-Fi Girl label.
 
-Οι δύο κάρτες οδηγούν στις συλλογές [Drill Beats](old-music-page.md) και [Lo-Fi και Liminal μουσική](current-music-page.md). Το `SimpleGrid` έχει μία στήλη στο `base` και δύο από το `md`. Τα tokens `drillCard` και `currentMusicCard` ορίζουν τα φόντα και οι αγγλικοί όροι στους τίτλους έχουν `lang="en"`.
+Οι δύο κάρτες οδηγούν στις συλλογές [Drill Beats](old-music-page.md) και [Lo-Fi και Liminal μουσική](current-music-page.md). Το `SimpleGrid` έχει μία στήλη στο `base` και δύο από το `md`. Το Semantic Token `bg.card` ορίζει την κοινή χρωματική επιφάνεια των καρτών ανά Color Mode. Οι αγγλικοί όροι στους τίτλους έχουν `lang="en"`.
 
 Τα albums και τα μουσικά αρχεία φιλοξενούνται στο BandLab. Η αναπαραγωγή γίνεται στις δύο υποσελίδες μέσω των αντίστοιχων embeds.
 

@@ -76,7 +76,7 @@ export default function MusicPage() {
               p={{ base: 5, md: 7 }}
               py={{ base: 12, md: 16 }}
               h="full"
-              bg="drillCard"
+              bg="bg.card"
               transition="transform 0.2s ease"
               _hover={{ transform: "translateY(-4px)" }}
             >
@@ -100,7 +100,7 @@ export default function MusicPage() {
               p={{ base: 5, md: 7 }}
               py={{ base: 12, md: 16 }}
               h="full"
-              bg="currentMusicCard"
+              bg="bg.card"
               transition="transform 0.2s ease"
               _hover={{ transform: "translateY(-4px)" }}
             >

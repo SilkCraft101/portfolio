@@ -14,7 +14,7 @@
 
 - Χρήση `SimpleGrid` με μία στήλη στο mobile και δύο από το breakpoint `md`.
 - Χρήση `Stack` και `HStack` για την οργάνωση του περιεχομένου.
-- Χρήση των semantic tokens `learningCard` και `philosophyCard` για τα φόντα των καρτών.
+- Χρήση του Semantic Token `bg.card` για την κοινή χρωματική επιφάνεια των καρτών ανά Color Mode.
 - Αυτόματη προσαρμογή στο Light και Dark Mode.
 - Δυναμική δημιουργία της λίστας στόχων μέσω `map()`.
 - Χρήση `List.Indicator` και `LuCheck` αντί συμβατικών bullets.

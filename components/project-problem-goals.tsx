@@ -32,7 +32,7 @@ export function ProjectProblemGoals({ project }: ProjectProblemGoalsProps) {
         borderWidth="1px"
         borderColor="border.subtle"
         borderRadius="lg"
-        bg="learningCard"
+        bg="bg.card"
       >
         {/* Το Stack οργανώνει κατακόρυφα το περιεχόμενο, ενώ το HStack τοποθετεί οριζόντια το εικονιδιο και τον τίτλο της κάρτας. */}
         <HStack gap={3}>
@@ -61,7 +61,7 @@ export function ProjectProblemGoals({ project }: ProjectProblemGoalsProps) {
         borderWidth="1px"
         borderColor="border.subtle"
         borderRadius="lg"
-        bg="philosophyCard"
+        bg="bg.card"
       >
         <HStack gap={3}>
           {/* Το semantic token accent προσαρμόζει αυτόματα το χρώμα στο Light και Dark Mode. */}
