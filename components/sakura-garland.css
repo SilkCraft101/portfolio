@@ -1,52 +1,235 @@
-/* Προσομοιώνω την απαλή ταλάντωση ενός φαναριού χρησιμοποιώντας μικρές γωνίες περιστροφής. */
-@keyframes sakura-lantern-sway {
+/* Ορίζω τα συστήματα συντεταγμένων για τις περιστροφές που εφαρμόζω από τον Wind Engine. */
+.sakura-lantern-swing {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.sakura-spray {
+  transform-box: view-box;
+}
+
+/* Καθορίζω το σημείο περιστροφής και την ελαστικότητα κάθε διακλάδωσης ξεχωριστά. */
+
+.sakura-spray[data-pivot="37 69"] {
+  transform-origin: 37px 69px;
+  --sakura-flexibility: 5deg;
+}
+
+.sakura-spray[data-pivot="110 76"] {
+  transform-origin: 110px 76px;
+  --sakura-flexibility: 4deg;
+}
+
+.sakura-spray[data-pivot="196 56"] {
+  transform-origin: 196px 56px;
+  --sakura-flexibility: 6deg;
+}
+
+.sakura-spray[data-pivot="286 61"] {
+  transform-origin: 286px 61px;
+  --sakura-flexibility: 4.5deg;
+}
+
+.sakura-spray[data-pivot="377 76"] {
+  transform-origin: 377px 76px;
+  --sakura-flexibility: 5.5deg;
+}
+
+.sakura-spray[data-pivot="472 54"] {
+  transform-origin: 472px 54px;
+  --sakura-flexibility: 6.5deg;
+}
+
+.sakura-spray[data-pivot="570 59"] {
+  transform-origin: 570px 59px;
+  --sakura-flexibility: 4deg;
+}
+
+.sakura-spray[data-pivot="665 77"] {
+  transform-origin: 665px 77px;
+  --sakura-flexibility: 5deg;
+}
+
+.sakura-spray[data-pivot="756 56"] {
+  transform-origin: 756px 56px;
+  --sakura-flexibility: 6deg;
+}
+
+.sakura-spray[data-pivot="861 60"] {
+  transform-origin: 861px 60px;
+  --sakura-flexibility: 5.5deg;
+}
+
+.sakura-spray[data-pivot="942 65"] {
+  transform-origin: 942px 65px;
+  --sakura-flexibility: 4.5deg;
+}
+
+/* Κλιμακώνω κάθε άνθος γύρω από το κέντρο του δικού του περιγράμματος. */
+.sakura-flower {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Διαφοροποιώ την απόκριση των ανθέων στον άνεμο. */
+.sakura-flower:nth-of-type(3n) {
+  --sakura-blossom-flexibility: 0.22;
+}
+
+.sakura-flower:nth-of-type(3n + 1) {
+  --sakura-blossom-flexibility: 0.18;
+}
+
+.sakura-flower:nth-of-type(3n + 2) {
+  --sakura-blossom-flexibility: 0.12;
+}
+
+/* Χρησιμοποιώ την ίδια καμπύλη φλόγας και για τα δύο στοιχεία, με άμεσο animation της οπτικής ιδιότητας. */
+@keyframes sakura-halo-flicker {
   0%,
   100% {
-    rotate: -2deg;
+    opacity: 0.92;
   }
 
-  30% {
-    rotate: 2.5deg;
+  12% {
+    opacity: 0.65;
   }
-  80% {
-    rotate: 1.5deg;
+
+  26% {
+    opacity: 0.96;
+  }
+
+  38% {
+    opacity: 0.78;
+  }
+
+  51% {
+    opacity: 1;
+  }
+
+  64% {
+    opacity: 0.58;
+  }
+
+  73% {
+    opacity: 0.88;
+  }
+
+  89% {
+    opacity: 0.72;
   }
 }
 
-/* Ορίζω τη διάρκεια και τη φυσική επιτάχυνση της επαναλαμβανόμενης ταλάντωσης. */
-.sakura-lantern {
-  transform-box: view-box;
-  animation: sakura-lantern-sway 8s ease-in-out infinite;
+@keyframes sakura-paper-flicker {
+  0%,
+  100% {
+    filter: brightness(calc(var(--sakura-paper-base) + 0.92 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
+
+  12% {
+    filter: brightness(calc(var(--sakura-paper-base) + 0.65 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
+
+  26% {
+    filter: brightness(calc(var(--sakura-paper-base) + 0.96 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
+
+  38% {
+    filter: brightness(calc(var(--sakura-paper-base) + 0.78 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
+
+  51% {
+    filter: brightness(calc(var(--sakura-paper-base) + 1 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
+
+  64% {
+    filter: brightness(calc(var(--sakura-paper-base) + 0.58 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
+
+  73% {
+    filter: brightness(calc(var(--sakura-paper-base) + 0.88 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
+
+  89% {
+    filter: brightness(calc(var(--sakura-paper-base) + 0.72 * var(--sakura-paper-gain)))
+      saturate(var(--sakura-paper-saturation));
+  }
 }
 
-/* Χρησιμοποιώ τις πραγματικές συντεταγμένες ανάρτησης ως σημεία περιστροφής των φαναριών. Διαφοροποιώ τη διάρκεια και τη χρνική φάση, ώστε να αποφεύγω τον απόλυτο συγχρονισμό. */
-.sakura-lantern[data-pivot="77 75"] {
-  transform-origin: 77px 75px;
-  animation-duration: 7s;
-  animation-delay: -2s;
+/* Διατηρώ το ίδιο τρεμόπαιγμα στο halo και στο χαρτί με κοινή διάρκεια και φάση ανά φανάρι. */
+.sakura-lantern-anchor :is(.lantern-halo, .lantern-paper) {
+  animation-duration: var(--sakura-flicker-duration, 3s);
+  animation-delay: var(--sakura-flicker-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 
-.sakura-lantern[data-pivot="255 55"] {
-  transform-origin: 252px 55px;
-  animation-duration: 9s;
-  animation-delay: -4s;
+/* Διαφοροποιώ τη διάρκεια και τη χρονική φάση της φλόγας σε κάθε φανάρι. */
+.sakura-lantern-anchor[data-pivot="77 75"] {
+  --sakura-flicker-duration: 2.7s;
+  --sakura-flicker-delay: -0.8s;
 }
 
-.sakura-lantern[data-pivot="530 48"] {
-  transform-origin: 530px 48px;
-  animation-duration: 8s;
-  animation-delay: -1s;
+.sakura-lantern-anchor[data-pivot="252 55"] {
+  --sakura-flicker-duration: 3.4s;
+  --sakura-flicker-delay: -1.6s;
 }
 
-.sakura-lantern[data-pivot="817 50"] {
-  transform-origin: 817px 50px;
-  animation-duration: 10s;
-  animation-delay: -6s;
+.sakura-lantern-anchor[data-pivot="530 48"] {
+  --sakura-flicker-duration: 2.3s;
+  --sakura-flicker-delay: -0.4s;
 }
 
-/* Σέβομαι την προτίμηση μειωμένης κίνησης του επισκέπτη. */
+.sakura-lantern-anchor[data-pivot="817 50"] {
+  --sakura-flicker-duration: 3.1s;
+  --sakura-flicker-delay: -2.1s;
+}
+
+/* Εφαρμόζω το τρεμόπαιγμα στο opacity και την εξασθένηση από τον άνεμο στο fill-opacity. */
+.sakura-lantern-anchor .lantern-halo {
+  opacity: 0.9;
+  animation-name: sakura-halo-flicker;
+}
+
+/* Χρησιμοποιώ τη φωτεινότητα της ήρεμης φλόγας όταν σταματά το animation. */
+.sakura-lantern-anchor .lantern-paper {
+  --sakura-paper-base: 0.7;
+  --sakura-paper-gain: 0.4;
+  --sakura-paper-saturation: 1;
+  filter: brightness(calc(var(--sakura-paper-base) + 0.9 * var(--sakura-paper-gain)))
+    saturate(var(--sakura-paper-saturation));
+  animation-name: sakura-paper-flicker;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .sakura-lantern {
-    animation: none;
+  .sakura-lantern-anchor :is(.lantern-halo, .lantern-paper) {
+    animation-name: none;
   }
+}
+
+/* Theme-Adaptive Lantern Lighting */
+
+/* Ενισχύω την κεχριμπαρένια απόχρωση του halo
+   ώστε να διακρίνεται στο φωτεινό φόντο. */
+html.light radialGradient[id$="-sg3-halo"] stop {
+  stop-color: #df8c32;
+}
+
+html.light radialGradient[id$="-sg3-halo"] stop:first-child {
+  stop-opacity: 0.65;
+}
+
+/* Ενισχύω τη φωτεινή επιφάνεια του φαναριού
+   διατηρώντας τη φυσική διακύμανση της φλόγας. */
+html.light .sakura-lantern-anchor .lantern-paper {
+  --sakura-paper-base: 0.85;
+  --sakura-paper-gain: 0.45;
+  --sakura-paper-saturation: 1.15;
 }

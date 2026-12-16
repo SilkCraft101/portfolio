@@ -9337,430 +9337,439 @@ export function SakuraGarland({ className }: SakuraGarlandProps) {
       </g>
       <g
         id={`${prefix}-sg3-lantern-0`}
-        className="sakura-lantern"
+        className="sakura-lantern-anchor"
         data-pivot="77 75"
         transform="translate(77 75)"
       >
-        <path
-          d="M0 0 Q2 6.0 0 12"
-          stroke="#876455"
-          strokeWidth="1"
-          fill="none"
-        />
-        <g className="lantern-body" transform="translate(0 12)">
-          <ellipse
-            className="lantern-halo"
-            cy="11.0"
-            rx="35.1"
-            ry="29.700000000000003"
-            fill={`url(#${prefix}-sg3-halo)`}
-          />
+        {/* Περιστρέφω το φανάρι γύρω από το τοπικό σημείο ανάρτησης. */}
+        <g className="sakura-lantern-swing">
           <path
-            className="lantern-paper"
-            d="M-6.890000000000001 0 C-15.34 4.18 -15.34 17.16 -6.890000000000001 22 L6.890000000000001 22 C15.34 17.16 15.34 4.18 6.890000000000001 0Z"
-            fill={`url(#${prefix}-sg3-paper)`}
-            stroke="#86513e"
-            strokeWidth=".8"
-          />
-          <path
-            d="M-10.89 3.96 Q0 6.66 10.89 3.96"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-12.50 7.70 Q0 10.40 12.50 7.70"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-12.99 11.44 Q0 14.14 12.99 11.44"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-12.21 15.18 Q0 17.88 12.21 15.18"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-10.52 18.70 Q0 21.40 10.52 18.70"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-2.9 1 Q-10.5 11.0 -2.9 21"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
+            d="M0 0 Q2 6.0 0 12"
+            stroke="#876455"
+            strokeWidth="1"
             fill="none"
           />
-          <path
-            d="M0.0 1 Q0.0 11.0 0.0 21"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <path
-            d="M2.9 1 Q10.5 11.0 2.9 21"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <rect
-            x="-8.450000000000001"
-            y="-2"
-            width="16.900000000000002"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <rect
-            x="-8.450000000000001"
-            y="21"
-            width="16.900000000000002"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <path
-            d="M0 24 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
-            stroke="#9f6748"
-            strokeWidth=".85"
-            fill="none"
-          />
+          <g className="lantern-body" transform="translate(0 12)">
+            <ellipse
+              className="lantern-halo"
+              cy="11.0"
+              rx="35.1"
+              ry="29.700000000000003"
+              fill={`url(#${prefix}-sg3-halo)`}
+            />
+            <path
+              className="lantern-paper"
+              d="M-6.890000000000001 0 C-15.34 4.18 -15.34 17.16 -6.890000000000001 22 L6.890000000000001 22 C15.34 17.16 15.34 4.18 6.890000000000001 0Z"
+              fill={`url(#${prefix}-sg3-paper)`}
+              stroke="#86513e"
+              strokeWidth=".8"
+            />
+            <path
+              d="M-10.89 3.96 Q0 6.66 10.89 3.96"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-12.50 7.70 Q0 10.40 12.50 7.70"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-12.99 11.44 Q0 14.14 12.99 11.44"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-12.21 15.18 Q0 17.88 12.21 15.18"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-10.52 18.70 Q0 21.40 10.52 18.70"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-2.9 1 Q-10.5 11.0 -2.9 21"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M0.0 1 Q0.0 11.0 0.0 21"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M2.9 1 Q10.5 11.0 2.9 21"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <rect
+              x="-8.450000000000001"
+              y="-2"
+              width="16.900000000000002"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <rect
+              x="-8.450000000000001"
+              y="21"
+              width="16.900000000000002"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <path
+              d="M0 24 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
+              stroke="#9f6748"
+              strokeWidth=".85"
+              fill="none"
+            />
+          </g>
         </g>
       </g>
       <g
         id={`${prefix}-sg3-lantern-1`}
-        className="sakura-lantern"
+        className="sakura-lantern-anchor"
         data-pivot="252 55"
         transform="translate(252 55)"
       >
-        <path
-          d="M0 0 Q2 29.0 0 58"
-          stroke="#876455"
-          strokeWidth="1"
-          fill="none"
-        />
-        <g className="lantern-body" transform="translate(0 58)">
-          <ellipse
-            className="lantern-halo"
-            cy="14.5"
-            rx="45.900000000000006"
-            ry="39.150000000000006"
-            fill={`url(#${prefix}-sg3-halo)`}
-          />
+        <g className="sakura-lantern-swing">
           <path
-            className="lantern-paper"
-            d="M-9.01 0 C-20.06 5.51 -20.06 22.62 -9.01 29 L9.01 29 C20.06 22.62 20.06 5.51 9.01 0Z"
-            fill={`url(#${prefix}-sg3-paper)`}
-            stroke="#86513e"
-            strokeWidth=".8"
-          />
-          <path
-            d="M-14.24 5.22 Q0 7.92 14.24 5.22"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-16.35 10.15 Q0 12.85 16.35 10.15"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-16.99 15.08 Q0 17.78 16.99 15.08"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-15.97 20.01 Q0 22.71 15.97 20.01"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-13.75 24.65 Q0 27.35 13.75 24.65"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-3.8 1 Q-13.8 14.5 -3.8 28"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
+            d="M0 0 Q2 29.0 0 58"
+            stroke="#876455"
+            strokeWidth="1"
             fill="none"
           />
-          <path
-            d="M0.0 1 Q0.0 14.5 0.0 28"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <path
-            d="M3.8 1 Q13.8 14.5 3.8 28"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <rect
-            x="-11.05"
-            y="-2"
-            width="22.1"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <rect
-            x="-11.05"
-            y="28"
-            width="22.1"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <path
-            d="M0 31 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
-            stroke="#9f6748"
-            strokeWidth=".85"
-            fill="none"
-          />
+          <g className="lantern-body" transform="translate(0 58)">
+            <ellipse
+              className="lantern-halo"
+              cy="14.5"
+              rx="45.900000000000006"
+              ry="39.150000000000006"
+              fill={`url(#${prefix}-sg3-halo)`}
+            />
+            <path
+              className="lantern-paper"
+              d="M-9.01 0 C-20.06 5.51 -20.06 22.62 -9.01 29 L9.01 29 C20.06 22.62 20.06 5.51 9.01 0Z"
+              fill={`url(#${prefix}-sg3-paper)`}
+              stroke="#86513e"
+              strokeWidth=".8"
+            />
+            <path
+              d="M-14.24 5.22 Q0 7.92 14.24 5.22"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-16.35 10.15 Q0 12.85 16.35 10.15"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-16.99 15.08 Q0 17.78 16.99 15.08"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-15.97 20.01 Q0 22.71 15.97 20.01"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-13.75 24.65 Q0 27.35 13.75 24.65"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-3.8 1 Q-13.8 14.5 -3.8 28"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M0.0 1 Q0.0 14.5 0.0 28"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M3.8 1 Q13.8 14.5 3.8 28"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <rect
+              x="-11.05"
+              y="-2"
+              width="22.1"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <rect
+              x="-11.05"
+              y="28"
+              width="22.1"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <path
+              d="M0 31 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
+              stroke="#9f6748"
+              strokeWidth=".85"
+              fill="none"
+            />
+          </g>
         </g>
       </g>
       <g
         id={`${prefix}-sg3-lantern-2`}
-        className="sakura-lantern"
+        className="sakura-lantern-anchor"
         data-pivot="530 48"
         transform="translate(530 48)"
       >
-        <path
-          d="M0 0 Q2 12.5 0 25"
-          stroke="#876455"
-          strokeWidth="1"
-          fill="none"
-        />
-        <g className="lantern-body" transform="translate(0 25)">
-          <ellipse
-            className="lantern-halo"
-            cy="12.0"
-            rx="32.400000000000006"
-            ry="32.400000000000006"
-            fill={`url(#${prefix}-sg3-halo)`}
-          />
+        <g className="sakura-lantern-swing">
           <path
-            className="lantern-paper"
-            d="M-6.36 0 C-14.16 4.5600000000000005 -14.16 18.72 -6.36 24 L6.36 24 C14.16 18.72 14.16 4.5600000000000005 6.36 0Z"
-            fill={`url(#${prefix}-sg3-paper)`}
-            stroke="#86513e"
-            strokeWidth=".8"
-          />
-          <path
-            d="M-10.05 4.32 Q0 7.02 10.05 4.32"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-11.54 8.40 Q0 11.10 11.54 8.40"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-11.99 12.48 Q0 15.18 11.99 12.48"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-11.27 16.56 Q0 19.26 11.27 16.56"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-9.71 20.40 Q0 23.10 9.71 20.40"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-2.7 1 Q-9.7 12.0 -2.7 23"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
+            d="M0 0 Q2 12.5 0 25"
+            stroke="#876455"
+            strokeWidth="1"
             fill="none"
           />
-          <path
-            d="M0.0 1 Q0.0 12.0 0.0 23"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <path
-            d="M2.7 1 Q9.7 12.0 2.7 23"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <rect
-            x="-7.800000000000001"
-            y="-2"
-            width="15.600000000000001"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <rect
-            x="-7.800000000000001"
-            y="23"
-            width="15.600000000000001"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <path
-            d="M0 26 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
-            stroke="#9f6748"
-            strokeWidth=".85"
-            fill="none"
-          />
+          <g className="lantern-body" transform="translate(0 25)">
+            <ellipse
+              className="lantern-halo"
+              cy="12.0"
+              rx="32.400000000000006"
+              ry="32.400000000000006"
+              fill={`url(#${prefix}-sg3-halo)`}
+            />
+            <path
+              className="lantern-paper"
+              d="M-6.36 0 C-14.16 4.5600000000000005 -14.16 18.72 -6.36 24 L6.36 24 C14.16 18.72 14.16 4.5600000000000005 6.36 0Z"
+              fill={`url(#${prefix}-sg3-paper)`}
+              stroke="#86513e"
+              strokeWidth=".8"
+            />
+            <path
+              d="M-10.05 4.32 Q0 7.02 10.05 4.32"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-11.54 8.40 Q0 11.10 11.54 8.40"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-11.99 12.48 Q0 15.18 11.99 12.48"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-11.27 16.56 Q0 19.26 11.27 16.56"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-9.71 20.40 Q0 23.10 9.71 20.40"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-2.7 1 Q-9.7 12.0 -2.7 23"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M0.0 1 Q0.0 12.0 0.0 23"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M2.7 1 Q9.7 12.0 2.7 23"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <rect
+              x="-7.800000000000001"
+              y="-2"
+              width="15.600000000000001"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <rect
+              x="-7.800000000000001"
+              y="23"
+              width="15.600000000000001"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <path
+              d="M0 26 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
+              stroke="#9f6748"
+              strokeWidth=".85"
+              fill="none"
+            />
+          </g>
         </g>
       </g>
       <g
         id={`${prefix}-sg3-lantern-3`}
-        className="sakura-lantern"
+        className="sakura-lantern-anchor"
         data-pivot="817 50"
         transform="translate(817 50)"
       >
-        <path
-          d="M0 0 Q2 24.0 0 48"
-          stroke="#876455"
-          strokeWidth="1"
-          fill="none"
-        />
-        <g className="lantern-body" transform="translate(0 48)">
-          <ellipse
-            className="lantern-halo"
-            cy="14.5"
-            rx="48.6"
-            ry="39.150000000000006"
-            fill={`url(#${prefix}-sg3-halo)`}
-          />
+        <g className="sakura-lantern-swing">
           <path
-            className="lantern-paper"
-            d="M-9.540000000000001 0 C-21.24 5.51 -21.24 22.62 -9.540000000000001 29 L9.540000000000001 29 C21.24 22.62 21.24 5.51 9.540000000000001 0Z"
-            fill={`url(#${prefix}-sg3-paper)`}
-            stroke="#86513e"
-            strokeWidth=".8"
-          />
-          <path
-            d="M-15.08 5.22 Q0 7.92 15.08 5.22"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-17.31 10.15 Q0 12.85 17.31 10.15"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-17.99 15.08 Q0 17.78 17.99 15.08"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-16.91 20.01 Q0 22.71 16.91 20.01"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-14.56 24.65 Q0 27.35 14.56 24.65"
-            fill="none"
-            stroke="#885643"
-            strokeWidth=".65"
-            opacity=".66"
-          />
-          <path
-            d="M-4.0 1 Q-14.6 14.5 -4.0 28"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
+            d="M0 0 Q2 24.0 0 48"
+            stroke="#876455"
+            strokeWidth="1"
             fill="none"
           />
-          <path
-            d="M0.0 1 Q0.0 14.5 0.0 28"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <path
-            d="M4.0 1 Q14.6 14.5 4.0 28"
-            stroke="#fff0c4"
-            strokeWidth=".5"
-            opacity=".65"
-            fill="none"
-          />
-          <rect
-            x="-11.700000000000001"
-            y="-2"
-            width="23.400000000000002"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <rect
-            x="-11.700000000000001"
-            y="28"
-            width="23.400000000000002"
-            height="3.5"
-            rx="1"
-            fill="#59423b"
-          />
-          <path
-            d="M0 31 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
-            stroke="#9f6748"
-            strokeWidth=".85"
-            fill="none"
-          />
+          <g className="lantern-body" transform="translate(0 48)">
+            <ellipse
+              className="lantern-halo"
+              cy="14.5"
+              rx="48.6"
+              ry="39.150000000000006"
+              fill={`url(#${prefix}-sg3-halo)`}
+            />
+            <path
+              className="lantern-paper"
+              d="M-9.540000000000001 0 C-21.24 5.51 -21.24 22.62 -9.540000000000001 29 L9.540000000000001 29 C21.24 22.62 21.24 5.51 9.540000000000001 0Z"
+              fill={`url(#${prefix}-sg3-paper)`}
+              stroke="#86513e"
+              strokeWidth=".8"
+            />
+            <path
+              d="M-15.08 5.22 Q0 7.92 15.08 5.22"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-17.31 10.15 Q0 12.85 17.31 10.15"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-17.99 15.08 Q0 17.78 17.99 15.08"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-16.91 20.01 Q0 22.71 16.91 20.01"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-14.56 24.65 Q0 27.35 14.56 24.65"
+              fill="none"
+              stroke="#885643"
+              strokeWidth=".65"
+              opacity=".66"
+            />
+            <path
+              d="M-4.0 1 Q-14.6 14.5 -4.0 28"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M0.0 1 Q0.0 14.5 0.0 28"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <path
+              d="M4.0 1 Q14.6 14.5 4.0 28"
+              stroke="#fff0c4"
+              strokeWidth=".5"
+              opacity=".65"
+              fill="none"
+            />
+            <rect
+              x="-11.700000000000001"
+              y="-2"
+              width="23.400000000000002"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <rect
+              x="-11.700000000000001"
+              y="28"
+              width="23.400000000000002"
+              height="3.5"
+              rx="1"
+              fill="#59423b"
+            />
+            <path
+              d="M0 31 v7 m-2 0 l-1 5 m3 -5 v6 m2 -6 l1 5"
+              stroke="#9f6748"
+              strokeWidth=".85"
+              fill="none"
+            />
+          </g>
         </g>
       </g>
     </svg>

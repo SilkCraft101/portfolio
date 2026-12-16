@@ -26,7 +26,7 @@ const config = defineConfig({
         fg: {
           DEFAULT: {
             value: {
-              _light: "#292725",
+              _light: "#302725",
               _dark: "#F4E8D6",
             },
           },
@@ -34,7 +34,7 @@ const config = defineConfig({
           // Δευτερεύον κείμενο σε ουδέτερες αποχρώσεις του γκρι.
           muted: {
             value: {
-              _light: "#655E58",
+              _light: "#695955",
               _dark: "#B8B4AF",
             },
           },
@@ -44,7 +44,7 @@ const config = defineConfig({
         border: {
           subtle: {
             value: {
-              _light: "#DED3C9",
+              _light: "#CEB8B2",
               _dark: "#35363C",
             },
           },
@@ -53,7 +53,7 @@ const config = defineConfig({
         // Κόκκινες αποχρώσεις για το hover των links, εμπνευσμένες από την ιαπωνική αισθητική.
         linkHover: {
           value: {
-            _light: "#A63D32",
+            _light: "#A63D50",
             _dark: "#E08B76",
           },
         },
@@ -62,14 +62,14 @@ const config = defineConfig({
         bg: {
           DEFAULT: {
             value: {
-              _light: "#FCF4EE",
+              _light: "#EADDD9",
               _dark: "#15161A",
             },
           },
           // Ενιαίο χρώμα επιφάνειας για όλα τα Cards ανά Color Mode.
           card: {
             value: {
-              _light: "#F5EBE2",
+              _light: "#E2D0CB",
               _dark: "#202126",
             },
           },
@@ -79,7 +79,7 @@ const config = defineConfig({
         // Το base δίνει τη βασική τιμή. Στο dark γίνεται αναφορά στο token lantern με {colors.lantern}.
         accent: {
           value: {
-            base: "#8A451C",
+            base: "#914C39",
             _dark: "{colors.lantern}",
           },
         },
