@@ -56,6 +56,21 @@
 
 Η αναλυτική υλοποίηση περιγράφεται στην [τεχνική τεκμηρίωση του Japanese Lantern](japanese-lantern.md).
 
+## Sakura & Lantern Garland
+
+Ενσωματώνω μια ανθισμένη γιρλάντα Sakura με παραδοσιακά ιαπωνικά φαναράκια κατά μήκος του Navbar Separator, ως μέρος της αισθητικής Japanese Modern Minimalism.
+
+- Χρήση ανεξάρτητου React component `SakuraSeparator`.
+- Διαχωρισμός της γεωμετρίας SVG μέσω του `SakuraGarland`.
+- Διατήρηση του βασικού οριζόντιου Separator.
+- Χρήση `pb="20px"` για την αποφυγή επικάλυψης των στοιχείων πλοήγησης από τα άνθη.
+- Responsive εμφάνιση σε διαφορετικές διαστάσεις οθόνης.
+- Διατήρηση της αισθητικής συνοχής σε Light και Dark Mode.
+
+Η διακοσμητική γιρλάντα παραμένει ανεξάρτητη από τη λογική πλοήγησης του Navbar.
+
+Η αναλυτική υλοποίηση περιγράφεται στην [τεχνική τεκμηρίωση του Sakura Garland](sakura-garland.md).
+
 ## Σχετικά αρχεία
 
 - [navbar.tsx](../../components/navbar.tsx)
@@ -66,6 +81,10 @@
 - [japanese-lantern.tsx](../../components/japanese-lantern.tsx)
 - [japanese-lantern.css](../../components/japanese-lantern.css)
 - [Japanese Lantern](japanese-lantern.md)
+- [sakura-separator.tsx](../../components/sakura-separator.tsx)
+- [sakura-garland.tsx](../../components/sakura-garland.tsx)
+- [sakura-garland.css](../../components/sakura-garland.css)
+- [Sakura Garland](sakura-garland.md)
 
 ## Πηγές
 

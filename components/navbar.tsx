@@ -5,6 +5,7 @@
 // Το Next Link χειρίζεται τις εσωτερικές διαδρομές. Το Chakra Link εισάγεται ως ChakraLink για να ξεχωρίζει.
 import Link from "next/link";
 import JapaneseLantern from "./japanese-lantern";
+import { SakuraSeparator } from "./sakura-separator";
 
 import {
   Box,
@@ -38,6 +39,7 @@ export function Navbar() {
       position="sticky"
       top={0}
       zIndex={10}
+      pb="20px"
       bg="bg"
       isolation="isolate"
       borderBottomWidth="1px"
@@ -100,6 +102,8 @@ export function Navbar() {
           </HStack>
         </Flex>
       </Container>
+      {/* Ενσωματώνω τη γιρλάντα ως ανεξάρτητο διακοσμητικό component του Navbar. */}
+      <SakuraSeparator />
     </Box>
   );
 }

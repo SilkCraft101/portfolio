@@ -1,0 +1,52 @@
+/* Προσομοιώνω την απαλή ταλάντωση ενός φαναριού χρησιμοποιώντας μικρές γωνίες περιστροφής. */
+@keyframes sakura-lantern-sway {
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+
+  30% {
+    rotate: 2.5deg;
+  }
+  80% {
+    rotate: 1.5deg;
+  }
+}
+
+/* Ορίζω τη διάρκεια και τη φυσική επιτάχυνση της επαναλαμβανόμενης ταλάντωσης. */
+.sakura-lantern {
+  transform-box: view-box;
+  animation: sakura-lantern-sway 8s ease-in-out infinite;
+}
+
+/* Χρησιμοποιώ τις πραγματικές συντεταγμένες ανάρτησης ως σημεία περιστροφής των φαναριών. Διαφοροποιώ τη διάρκεια και τη χρνική φάση, ώστε να αποφεύγω τον απόλυτο συγχρονισμό. */
+.sakura-lantern[data-pivot="77 75"] {
+  transform-origin: 77px 75px;
+  animation-duration: 7s;
+  animation-delay: -2s;
+}
+
+.sakura-lantern[data-pivot="255 55"] {
+  transform-origin: 252px 55px;
+  animation-duration: 9s;
+  animation-delay: -4s;
+}
+
+.sakura-lantern[data-pivot="530 48"] {
+  transform-origin: 530px 48px;
+  animation-duration: 8s;
+  animation-delay: -1s;
+}
+
+.sakura-lantern[data-pivot="817 50"] {
+  transform-origin: 817px 50px;
+  animation-duration: 10s;
+  animation-delay: -6s;
+}
+
+/* Σέβομαι την προτίμηση μειωμένης κίνησης του επισκέπτη. */
+@media (prefers-reduced-motion: reduce) {
+  .sakura-lantern {
+    animation: none;
+  }
+}
